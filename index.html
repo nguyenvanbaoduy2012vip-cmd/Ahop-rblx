@@ -120,7 +120,7 @@ function openModal(html){document.querySelector("#modalBox").innerHTML=html;docu
 function closeModal(){document.querySelector("#modal").classList.remove("show")}
 function initClient(){sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);return true}
 function showSection(x){document.querySelector("#shop").classList.toggle("hidden",x!=="shop");document.querySelector("#admin").classList.add("hidden");if(x==="shop"){loadCategories();loadServiceCategories()}}
-function authButtons(){let a=document.querySelector("#userArea");if(!currentUser){a.innerHTML=`<button onclick="openAuth('login')">Đăng nhập</button><button class="primary" onclick="openAuth('register')">Đăng ký</button>`;return}a.innerHTML=`<button onclick="openProfile()">👤 ${esc(currentProfile?.username||"Tài khoản")} · ${money(currentProfile?.balance||0)}</button><button onclick="signOut()">Thoát</button>${currentProfile?.role==="admin"?`<button class="primary" onclick="openAdmin()">⚙ Admin</button>`:""}`}
+function authButtons(){let a=document.querySelector("#userArea");if(!currentUser){a.innerHTML=`<button onclick="openAuth('login')">Đăng nhập</button><button class="primary" onclick="openAuth('register')">Đăng ký</button>`;return}a.innerHTML=`<button onclick="openProfile()">👤 ${esc(currentProfile?.username||"Tài khoản")} · ${money(currentProfile?.balance||0)}</button><button onclick="signOut()">Đăng Xuất</button>${currentProfile?.role==="admin"?`<button class="primary" onclick="openAdmin()">⚙ Admin</button>`:""}`}
 async function loadServiceCategories(){
  if(!sb)return;
  let {data,error}=await sb.from("bd_shop_order_categories").select("*").eq("active",true).order("created_at",{ascending:false});
