@@ -612,14 +612,9 @@ async function openOrderHistory(){
  const rows=data||[];
  const st={pending:["Đang chờ duyệt","warn"],processing:["Đang làm","warn"],completed:["Hoàn thành","success"],cancelled:["Đã hủy","danger"]};
  const updatesError=updatesResult.error;
- // Chỉ ghép nhật ký với các đơn thực sự thuộc danh sách đơn của khách hiện tại.
- // Khóa ghép là order_id; không dựa vào user_id trong bảng nhật ký cập nhật.
- const ownOrderIds=new Set(rows.map(o=>String(o.id)));
- const updates=new Map((updatesResult.data||[])
-  .filter(u=>ownOrderIds.has(String(u.order_id)))
-  .map(u=>[String(u.order_id),u]));
+ const updates=new Map((updatesResult.data||[]).map(u=>[String(u.order_id),u]));
  const updatesWarning=updatesError?`<div class="notice" style="margin-bottom:12px;border-left:4px solid #d97706"><b>Chưa tải được cập nhật từ shop.</b><br>${esc(updatesError.message||"Không đọc được nhật ký cập nhật.")}<br><span class="small">Nếu vừa cài SQL, hãy kiểm tra RPC bd_shop_my_service_order_updates() và quyền EXECUTE cho authenticated.</span></div>`:"";
- openModal(historyHead("🧾 Lịch sử đặt đơn")+updatesWarning+(rows.length?rows.map(o=>{const update=updates.get(String(o.id));const status=update?.status||o.status;const q=st[status]||[translateStatus(status),""];const adminNote=update?update.admin_note:o.admin_note;const changedAt=update?.updated_at||o.updated_at;const date=changedAt||o.created_at;return `<div class="admin-item" style="margin-bottom:12px"><b>${esc(o.category_name||"Dịch vụ")}</b>${o.package_name?` · ${esc(o.package_name)}`:""}<br><b>Tài khoản:</b> <code>${esc(o.account||"")}</code><br><b>Giá:</b> <span class="price">${money(o.amount)}</span><br><span class="status ${q[1]}">${esc(q[0])}</span>${adminNote?`<div class="notice" style="margin:10px 0 0"><b>Ghi chú từ shop</b><br>${esc(adminNote)}</div>`:""}<br><span class="small muted">${changedAt?"Cập nhật lần cuối: ":"Ngày đặt đơn: "}${date?new Date(date).toLocaleString("vi-VN"):"Không rõ thời gian"}</span></div>`}).join(""):"<p class='muted'>Bạn chưa có lịch sử đặt đơn.</p>"));
+ openModal(historyHead("🧾 Lịch sử đặt đơn")+updatesWarning+(rows.length?rows.map(o=>{const update=updates.get(String(o.order_id));const status=update?.status||o.status;const q=st[status]||[translateStatus(status),""];const adminNote=update?update.admin_note:o.admin_note;const changedAt=update?.updated_at||o.updated_at;const date=changedAt||o.created_at;return `<div class="admin-item" style="margin-bottom:12px"><b>${esc(o.category_name||"Dịch vụ")}</b>${o.package_name?` · ${esc(o.package_name)}`:""}<br><b>Tài khoản:</b> <code>${esc(o.account||"")}</code><br><b>Giá:</b> <span class="price">${money(o.amount)}</span><br><span class="status ${q[1]}">${esc(q[0])}</span>${adminNote?`<div class="notice" style="margin:10px 0 0"><b>Ghi chú từ shop</b><br>${esc(adminNote)}</div>`:""}<br><span class="small muted">${changedAt?"Cập nhật lần cuối: ":"Ngày đặt đơn: "}${date?new Date(date).toLocaleString("vi-VN"):"Không rõ thời gian"}</span></div>`}).join(""):"<p class='muted'>Bạn chưa có lịch sử đặt đơn.</p>"));
 }
 
 function openProfile(){
