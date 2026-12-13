@@ -13,7 +13,29 @@
 .cred-actions{display:flex;gap:6px;flex-shrink:0}
 .cred-btn{border:1px solid #ddd;background:#fff;border-radius:9px;padding:7px 9px;cursor:pointer;font-size:14px}
 .cred-btn:hover{background:#f5f5f5}
+.account-name-value{font-size:19px!important;font-weight:850!important;line-height:1.45;padding:11px 13px!important;background:#fbfcfe;border-color:#d8dee8}
+.service-order-account-value{font-size:17px!important;font-weight:800!important;line-height:1.4}
+
 .password-text.is-hidden{letter-spacing:3px}
+.cred-btn svg{width:18px;height:18px;display:block;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.service-order-brand{display:flex;align-items:center;gap:13px;padding:13px 14px;margin:0 0 16px;border:1px solid #f0dada;border-radius:16px;background:linear-gradient(135deg,#fffafa,#fff)}
+.service-order-brand img{width:58px;height:48px;object-fit:contain;flex:0 0 auto}
+.service-order-brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#c71919,#e94343);color:#fff;font-weight:900;font-size:18px;letter-spacing:-1px;flex:0 0 auto}
+.service-order-brand b{display:block;font-size:16px;color:#241b1b}
+.service-order-brand span{display:block;font-size:12px;color:#786d6d;margin-top:3px}
+.service-order-form .field{margin:13px 0}
+.service-order-form .field label{display:block;margin-bottom:5px;font-weight:800;font-size:13px}
+.service-order-form .field input,.service-order-form .field textarea{margin-top:0;width:100%;padding:13px;border:1px solid #e7d7d7;border-radius:12px;background:#fff;font:inherit}
+.service-password-wrap{position:relative;display:flex;align-items:center}
+.service-password-wrap input{padding-right:50px!important}
+.service-password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:1px solid #ead5d5;border-radius:10px;background:#fff;color:#5b4343}
+.service-password-toggle svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.service-order-form .field textarea{min-height:92px;resize:vertical}
+.service-order-safety{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border-radius:12px;background:#f7f8fa;color:#5f6672;font-size:12px;line-height:1.55;margin:13px 0}
+.service-order-safety svg{width:17px;height:17px;flex:0 0 auto;stroke:#64748b;fill:none;stroke-width:1.8}
+.service-admin-note{width:100%;min-height:72px;margin:10px 0 0;padding:10px 12px;border:1px solid #e6dada;border-radius:11px;resize:vertical;font:inherit}
+.service-admin-note-label{display:block;font-size:12px;font-weight:800;color:#625858;margin-top:12px}
+
 
 /* Mobile-friendly fixed bottom navigation and footer */
 body{padding-bottom:82px}
@@ -83,6 +105,36 @@ body{padding-bottom:82px}
 @keyframes gateSpin{to{transform:rotate(360deg)}}
 .gate-spinner{width:104px;height:104px;margin:18px auto 12px;border:10px solid #dbeafe;border-top-color:#1688f8;border-right-color:#1688f8;border-radius:50%;animation:gateSpin .8s linear infinite}
 .gate-spinner.done{animation:none;border-color:#16a34a}
+
+/* Nâng cấp chuyển động, trạng thái và khả năng truy cập */
+@keyframes bdModalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bdToastIn{from{opacity:0;transform:translate3d(18px,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes bdToastOut{to{opacity:0;transform:translate3d(14px,8px,0)}}
+@keyframes bdRingIn{0%{transform:scale(.58);opacity:0}65%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
+@keyframes bdTickDraw{from{stroke-dashoffset:34}to{stroke-dashoffset:0}}
+@keyframes bdSpin{to{transform:rotate(360deg)}}
+.modal.show .modal-box{animation:bdModalIn .24s cubic-bezier(.2,.8,.2,1) both}
+.toast{animation:bdToastIn .22s ease-out both;will-change:transform,opacity}
+.toast.leaving{animation:bdToastOut .18s ease-in both}
+button{transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease,border-color .16s ease,opacity .16s ease}
+button:active:not(:disabled){transform:scale(.975)}
+button:disabled{cursor:not-allowed!important;opacity:.58!important;transform:none!important;box-shadow:none!important}
+.modal-box .notice-shell{text-align:center;padding:12px 4px 2px}
+.notice-ring{width:92px;height:92px;margin:4px auto 17px;border:4px solid #16a34a;border-radius:50%;display:grid;place-items:center;animation:bdRingIn .42s cubic-bezier(.2,.8,.2,1) both}
+.notice-mark{width:60px;height:60px;border-radius:18px;background:#eaf8ee;color:#15803d;display:grid;place-items:center;font-size:35px;font-weight:900;line-height:1}
+.notice-shell.error .notice-ring{border-color:#dc2626}
+.notice-shell.error .notice-mark{background:#fff0f0;color:#dc2626}
+.notice-shell.warning .notice-ring{border-color:#d97706}
+.notice-shell.warning .notice-mark{background:#fff7e6;color:#b45309}
+.notice-shell h2{margin:0 0 8px;font-size:22px}
+.notice-shell p{margin:0 auto 18px;max-width:420px;line-height:1.55;color:#625858}
+.notice-shell .notice-action{width:100%;padding:12px 16px;border-radius:13px;font-weight:800}
+.btn-spinner{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid #ffffff77;border-top-color:#fff;border-radius:50%;animation:bdSpin .65s linear infinite}
+.shop-closed-note{margin-top:14px;color:#625858;line-height:1.55}
+.bottom-nav button:disabled{background:transparent!important;color:#aaa!important;box-shadow:none!important}
+body.shop-closed #codeGateFooterButton{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body>
 <header><div class="nav"><div class="logo" onclick="showSection('shop')"><img id="customLogo" alt="Logo"><span id="logoText">BD <b style="color:#222">ROBLOX SHOP</b></span></div><div class="header-actions"><button class="zalo-button" title="Liên hệ Zalo" onclick="openZalo()"><img class="zalo-logo" src="https://img.icons8.com/bubbles/1200/zalo.jpg" alt="Zalo"><span>Zalo</span></button><span id="userArea"></span></div></div></header>
@@ -112,51 +164,144 @@ body{padding-bottom:82px}
 <script>
 const SUPABASE_URL="https://rnbjhfnjyxfpskdszdwi.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_JRRtyQgA8xEuR3skPoigDA_Jo-68s-L";
-let sb=null,currentUser=null,currentProfile=null,siteSettings=null;
+let sb=null,currentUser=null,currentProfile=null,siteSettings=null,accountCategoriesCache=[];
 const money=n=>new Intl.NumberFormat("vi-VN").format(Number(n)||0)+"đ";
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));
-function toast(msg,type=""){let d=document.createElement("div");d.className="toast "+type;d.textContent=msg;document.querySelector("#toast").appendChild(d);setTimeout(()=>d.remove(),3200)}
+function isShopClosedForVisitor(){return !!siteSettings?.is_closed&&currentProfile?.role!=="admin"}
+function setButtonBusy(button,label="Đang xử lý..."){
+ if(!button)return null;
+ if(button.dataset.busy==="1")return null;
+ const original=button.innerHTML;button.dataset.busy="1";button.disabled=true;
+ button.innerHTML=`<span class="btn-spinner" aria-hidden="true"></span>${esc(label)}`;
+ return ()=>{button.innerHTML=original;button.disabled=false;delete button.dataset.busy;};
+}
+function shopError(error){
+ const raw=String(error?.message||error?.details||error||"");
+ const upper=raw.toUpperCase();
+ if(upper.includes("INSUFFICIENT")||upper.includes("BALANCE")||upper.includes("NOT_ENOUGH_BALANCE"))return {title:"Số dư không đủ",message:"Số dư tài khoản hiện tại chưa đủ để thực hiện thao tác này. Vui lòng kiểm tra lại số dư."};
+ if(upper.includes("OUT_OF_STOCK")||upper.includes("SOLD_OUT")||upper.includes("NO_STOCK")||upper.includes("NO_ACCOUNT")||upper.includes("EMPTY"))return {title:"Đã hết hàng",message:"Mặt hàng này hiện không còn. Bạn hãy chọn mặt hàng khác hoặc quay lại sau."};
+ if(upper.includes("SITE_CLOSED")||upper.includes("SHOP_CLOSED"))return {title:"Cửa hàng đang đóng",message:"Cửa hàng đang tạm ngừng giao dịch. Bạn vẫn có thể xem lịch sử."};
+ if(upper.includes("BANNED")||upper.includes("USER_BANNED"))return {title:"Tài khoản đang bị khóa",message:"Tài khoản của bạn hiện không thể thực hiện thao tác này. Hãy kiểm tra thông báo khóa tài khoản."};
+ if(upper.includes("INVALID LOGIN CREDENTIALS")||upper.includes("INVALID_CREDENTIALS"))return {title:"Thông tin đăng nhập chưa đúng",message:"Email hoặc mật khẩu không chính xác. Vui lòng kiểm tra và thử lại."};
+ if(upper.includes("EMAIL NOT CONFIRMED"))return {title:"Email chưa được xác minh",message:"Vui lòng mở email và hoàn tất xác minh trước khi đăng nhập."};
+ if(upper.includes("USER ALREADY REGISTERED")||upper.includes("ALREADY EXISTS"))return {title:"Email đã được sử dụng",message:"Email này đã có tài khoản. Hãy đăng nhập hoặc dùng email khác."};
+ if(upper.includes("PASSWORD SHOULD BE AT LEAST")||upper.includes("WEAK PASSWORD"))return {title:"Mật khẩu chưa đủ mạnh",message:"Hãy chọn mật khẩu dài hơn và khó đoán hơn."};
+ if(upper.includes("PERMISSION DENIED")&&upper.includes("BD_SHOP_ORDER_PACKAGES"))return {title:"Thiếu quyền xem gói dịch vụ",message:"Supabase chưa cấp quyền đọc bảng bd_shop_order_packages cho khách. Quản trị viên cần chạy tệp phan-quyen-xem-goi-dich-vu.sql trong Supabase SQL Editor."};
+ if(upper.includes("FAILED TO FETCH")||upper.includes("NETWORK")||upper.includes("TIMEOUT"))return {title:"Kết nối bị gián đoạn",message:"Không thể kết nối máy chủ lúc này. Hãy kiểm tra mạng rồi thử lại."};
+ if(upper.includes("NOT NULL")&&upper.includes("PASSWORD"))return {title:"Cần cập nhật phần xử lý đơn",message:"Máy chủ hiện vẫn yêu cầu mật khẩu cho đơn dịch vụ. Để bảo vệ tài khoản khách, hãy cập nhật hàm tạo đơn để không lưu mật khẩu Roblox."};
+ return {title:"Chưa thể hoàn tất",message:raw||"Đã xảy ra lỗi không xác định. Vui lòng thử lại sau."};
+}
+function translateStatus(status){
+ const map={pending:"Đang chờ duyệt",processing:"Đang xử lý",completed:"Hoàn thành",cancelled:"Đã hủy",rejected:"Bị từ chối",success:"Thành công",failed:"Thất bại",refunded:"Đã hoàn tiền",waiting:"Đang chờ",paid:"Đã thanh toán"};
+ const key=String(status||"").toLowerCase();return map[key]||String(status||"Chưa xác định");
+}
+function showNotice(title,message,type="success"){
+ const symbol=type==="error"?"×":type==="warning"?"!":"✓";
+ openModal(`<div class="notice-shell ${type}"><div class="notice-ring"><div class="notice-mark">${symbol}</div></div><h2>${esc(title)}</h2><p>${esc(message)}</p><button class="primary notice-action" onclick="closeModal()">Đã hiểu</button></div>`);
+}
+function toast(msg,type=""){
+ const host=document.querySelector("#toast");
+ const d=document.createElement("div");
+ d.className="toast "+type;
+ d.textContent=String(msg??"");
+ host.appendChild(d);
+ const timer=setTimeout(()=>{d.classList.add("leaving");setTimeout(()=>d.remove(),190)},3000);
+ d.addEventListener("click",()=>{clearTimeout(timer);d.classList.add("leaving");setTimeout(()=>d.remove(),190)});
+}
 function openModal(html){document.querySelector("#modalBox").innerHTML=html;document.querySelector("#modal").classList.add("show")}
 function closeModal(){document.querySelector("#modal").classList.remove("show")}
 function initClient(){sb=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);return true}
-function showSection(x){document.querySelector("#shop").classList.toggle("hidden",x!=="shop");document.querySelector("#admin").classList.add("hidden");if(x==="shop"){loadCategories();loadServiceCategories()}}
-function authButtons(){let a=document.querySelector("#userArea");if(!currentUser){a.innerHTML=`<button onclick="openAuth('login')">Đăng nhập</button><button class="primary" onclick="openAuth('register')">Đăng ký</button>`;return}a.innerHTML=`<button onclick="openProfile()">👤 ${esc(currentProfile?.username||"Tài khoản")} · ${money(currentProfile?.balance||0)}</button><button onclick="signOut()">Đăng Xuất</button>${currentProfile?.role==="admin"?`<button class="primary" onclick="openAdmin()">⚙ Admin</button>`:""}`}
+function showSection(x){
+ if(isShopClosedForVisitor()&&x==="shop"){
+  showNotice("Cửa hàng đang tạm đóng","Hiện tại bạn chỉ có thể xem lịch sử giao dịch. Vui lòng quay lại sau.","warning");
+  return;
+ }
+ document.querySelector("#shop").classList.toggle("hidden",x!=="shop");
+ document.querySelector("#admin").classList.add("hidden");
+ if(x==="shop"){loadCategories();loadServiceCategories()}
+}
+function authButtons(){
+ const a=document.querySelector("#userArea");
+ const closed=isShopClosedForVisitor();
+ if(!currentUser){
+  a.innerHTML=closed?`<button onclick="openAuth('login')">Đăng nhập để xem lịch sử</button>`:`<button onclick="openAuth('login')">Đăng nhập</button><button class="primary" onclick="openAuth('register')">Đăng ký</button>`;
+  return;
+ }
+ const admin=currentProfile?.role==="admin";
+ if(closed&&!admin){
+  a.innerHTML=`<span class="small" style="font-weight:800;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(currentProfile?.username||"Tài khoản")}</span><button onclick="signOut()">Đăng xuất</button>`;
+  return;
+ }
+ a.innerHTML=`<button onclick="openProfile()">👤 ${esc(currentProfile?.username||"Tài khoản")} · ${money(currentProfile?.balance||0)}</button><button onclick="signOut()">Đăng xuất</button>${admin?`<button class="primary" onclick="openAdmin()">⚙ Quản trị</button>`:""}`;
+}
 async function loadServiceCategories(){
  if(!sb)return;
  let {data,error}=await sb.from("bd_shop_order_categories").select("*").eq("active",true).order("created_at",{ascending:false});
  let box=document.querySelector("#serviceCategories");
  if(!box)return;
- if(error){box.innerHTML=`<div class="empty">Không tải được dịch vụ: ${esc(error.message)}</div>`;return}
+ if(error){box.innerHTML=`<div class="empty">Không tải được dịch vụ: ${esc(shopError(error).message)}</div>`;return}
  if(!data?.length){box.innerHTML=`<div class="empty">Chưa có dịch vụ đặt đơn.</div>`;return}
  box.innerHTML=data.map(c=>`<article class="card">${c.image_url?`<img src="${esc(c.image_url)}" alt="">`:`<div style="height:155px;background:#f7eaea;display:grid;place-items:center;font-size:45px">🧾</div>`}<div class="card-body"><h3>${esc(c.name)}</h3><p class="muted">${esc(c.description||"")}</p><div class="actions"><button class="primary" onclick="viewServiceCategory('${c.id}')">Xem chi tiết</button></div></div></article>`).join("");
 }
 async function viewServiceCategory(id){
+ // Cho phép khách chưa đăng nhập xem chi tiết và giá các gói.
  let {data:c,error}=await sb.from("bd_shop_order_categories").select("*").eq("id",id).single();
- if(error)return toast(error.message,"danger");
+ if(error){const x=shopError(error);return showNotice(x.title,x.message,"error");}
  let {data:pkgs,error:pe}=await sb.from("bd_shop_order_packages").select("*").eq("category_id",id).eq("active",true).order("price");
- if(pe)return toast(pe.message,"danger");
+ if(pe){const x=shopError(pe);return showNotice(x.title,x.message,"error");}
  openModal(`<div class="modal-head"><h2>🧾 ${esc(c.name)}</h2><button class="close" onclick="closeModal()">×</button></div><p>${esc(c.description||"")}</p><h3>Các gói</h3>${pkgs?.length?pkgs.map(x=>`<div class="admin-item"><div class="row"><div><b>${esc(x.name)}</b><br><span class="price">${money(x.price)}</span></div><button class="primary service-order-btn" onclick="openServiceOrder('${c.id}','${x.id}')">Đặt đơn</button></div></div>`).join(""):"<p class='muted'>Chưa có gói nào.</p>"}`);
 }
+function openAuthChoice(){
+ openModal(`<div class="modal-head"><h2>🔐 Bạn cần có tài khoản</h2><button class="close" onclick="closeModal()">×</button></div><p>Đăng nhập hoặc đăng ký để mua tài khoản hoặc đặt đơn dịch vụ.</p><div class="actions" style="display:flex;gap:10px"><button class="primary" style="flex:1" onclick="openAuth('login')">Đăng nhập</button><button style="flex:1" onclick="openAuth('register')">Đăng ký</button></div>`);
+}
 function openServiceOrder(categoryId,packageId){
- openModal(`<div class="modal-head"><h2>🧾 Đặt đơn</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Tài Khoản Của Bạn</label><input id="soAccount" placeholder="Nhập tài khoản của bạn"></div><div class="field"><label>Mk của bạn</label><input id="soPassword" type="password" placeholder="Nhập mật khẩu của bạn"></div><div class="field"><label>Ghi chú</label><textarea id="soContent" placeholder="Nhập ghi chú"></textarea></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="submitServiceOrder('${categoryId}','${packageId}')">Đặt đơn</button>`);
+ if(isShopClosedForVisitor())return showNotice("Cửa hàng đang đóng","Hiện tại không thể đặt đơn mới. Mục lịch sử vẫn hoạt động.","warning");
+ if(!currentUser)return openAuthChoice();
+ const logoUrl=siteSettings?.logo_url?.trim();
+ const brand=logoUrl?`<img src="${esc(logoUrl)}" alt="Logo BD Roblox Shop">`:`<div class="service-order-brand-mark">BD</div>`;
+ openModal(`<div class="service-order-brand">${brand}<div><b>${esc(siteSettings?.site_title||"BD ROBLOX SHOP")}</b><span>Đặt đơn dịch vụ · Hỗ trợ khách hàng</span></div><button class="close" style="margin-left:auto" onclick="closeModal()" aria-label="Đóng">×</button></div><div class="service-order-form"><div class="field"><label for="soAccount">Tài khoản Roblox</label><input id="soAccount" autocomplete="username" placeholder="Nhập tên tài khoản Roblox hoặc ID"></div><div class="field"><label for="soPassword">Mật khẩu</label><div class="service-password-wrap"><input id="soPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu tài khoản Roblox"><button class="service-password-toggle" type="button" onclick="toggleServicePasswordInput(this)" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">${servicePasswordEyeIcon(false)}</button></div></div><div class="field"><label for="soContact">Thông tin liên hệ</label><input id="soContact" autocomplete="tel" placeholder="Zalo hoặc số điện thoại để shop liên hệ"></div><div class="field"><label for="soContent">Ghi chú</label><textarea id="soContent" placeholder="Mô tả yêu cầu của bạn (không bắt buộc)"></textarea></div><div class="service-order-safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg><span>Mật khẩu chỉ được dùng để xử lý yêu cầu đặt đơn. Không nhập mã OTP hoặc mã xác minh.</span></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="submitServiceOrder('${categoryId}','${packageId}',this)">Gửi yêu cầu đặt đơn</button></div>`);
 }
-async function submitServiceOrder(categoryId,packageId){
+async function submitServiceOrder(categoryId,packageId,button=null){
+ if(isShopClosedForVisitor())return showNotice("Cửa hàng đang đóng","Không thể gửi đơn mới khi shop tạm ngừng hoạt động.","warning");
  if(!currentUser)return openAuth("login");
- let account=document.querySelector("#soAccount").value.trim(),password=document.querySelector("#soPassword").value,content=document.querySelector("#soContent").value.trim();
- if(!account||!password)return toast("Nhập tài khoản và mật khẩu","danger");
- let {error}=await sb.rpc("bd_shop_create_service_order",{p_package_id:packageId,p_account:account,p_password:password,p_content:content||null});
- if(error)return toast(error.message,"danger");
- closeModal();toast("Đặt đơn thành công 🎉","success");await refreshUser();
+ const account=document.querySelector("#soAccount")?.value.trim()||"";
+ const password=document.querySelector("#soPassword")?.value||"";
+ const contact=document.querySelector("#soContact")?.value.trim()||"";
+ const content=document.querySelector("#soContent")?.value.trim()||"";
+ if(!account)return showNotice("Thiếu thông tin","Vui lòng nhập tên tài khoản hoặc ID.","warning");
+ if(!password)return showNotice("Thiếu mật khẩu","Vui lòng nhập mật khẩu tài khoản Roblox.","warning");
+ if(!contact)return showNotice("Thiếu thông tin liên hệ","Vui lòng nhập Zalo hoặc cách để shop liên hệ với bạn.","warning");
+ const release=setButtonBusy(button,"Đang gửi...");
+ if(button&&!release)return;
+ try{
+  const {error}=await sb.rpc("bd_shop_create_service_order",{p_package_id:packageId,p_account:account,p_password:password,p_content:[`Liên hệ: ${contact}`,content?`Ghi chú: ${content}`:null].filter(Boolean).join("\n")});
+  if(error){const e=shopError(error);showNotice(e.title,e.message,"error");return;}
+  closeModal();showNotice("Gửi yêu cầu thành công","Đơn của bạn đã được ghi nhận. Bạn có thể theo dõi trạng thái trong mục Lịch sử.","success");
+  await refreshUser();
+ }catch(e){const x=shopError(e);showNotice(x.title,x.message,"error");}
+ finally{if(release)release();}
 }
-async function openServiceOrders(){
- if(!currentUser)return openAuth("login");
- let {data,error}=await sb.rpc("bd_shop_my_service_orders");
- if(error)return toast(error.message,"danger");
- const st={pending:["Đang duyệt (Pending)","warn"],processing:["Đang làm (Processing)","warn"],completed:["Hoàn thành (Completed)","success"],cancelled:["Đã hủy (Cancelled)","danger"]};
- openModal(`<div class="modal-head"><h2>🧾 Các đơn hàng</h2><button class="close" onclick="closeModal()">×</button></div>${data?.length?data.map(o=>{let q=st[o.status]||[o.status,""];return `<div class="admin-item"><b>${esc(o.category_name||"Dịch vụ")}</b>${o.package_name?` · ${esc(o.package_name)}`:""}<br>TK: <code>${esc(o.account)}</code><br>MK: <code>${esc(o.password)}</code><br>Giá: <span class="price">${money(o.amount)}</span><br><span class="status ${q[1]}">${q[0]}</span>${o.admin_note?`<br><span class="muted">${esc(o.admin_note)}</span>`:""}<br><span class="small muted">${new Date(o.created_at).toLocaleString("vi-VN")}</span></div>`}).join(""):"<p class='muted'>Chưa có đơn hàng.</p>"}`);
-}
+async function openServiceOrders(){return openOrderHistory()}
+
 async function loadSiteSettings(){if(!sb)return;let {data,error}=await sb.from("bd_shop_settings").select("*").eq("id",1).single();siteSettings=(error||!data)?{is_closed:false,message:"Website đang tạm đóng."}:data;renderSiteState()}
-function renderSiteState(){applySiteConfig();let closed=!!siteSettings?.is_closed&&!currentProfile?.role==="admin";closed=!!siteSettings?.is_closed&&currentProfile?.role!=="admin";document.querySelector("#categories").classList.toggle("hidden",closed);document.querySelector("#siteHero").classList.toggle("hidden",closed);let b=document.querySelector("#closedBox");b.classList.toggle("hidden",!closed);if(closed)b.innerHTML=`<h1>🔒 Website đang đóng</h1><p>${esc(siteSettings.message)}</p><p class="muted">Vui lòng quay lại sau.</p>`}
+function renderSiteState(){
+ applySiteConfig();
+ const closed=isShopClosedForVisitor();
+ document.body.classList.toggle("shop-closed",closed);
+ document.querySelector(".zalo-button")?.classList.toggle("hidden",closed);
+ document.querySelector(".site-footer")?.classList.toggle("hidden",closed);
+ document.querySelector("#categories")?.classList.toggle("hidden",closed);
+ document.querySelector("#serviceCategories")?.classList.toggle("hidden",closed);
+ document.querySelector("#siteHero")?.classList.toggle("hidden",closed);
+ const b=document.querySelector("#closedBox");
+ if(b){
+  b.classList.toggle("hidden",!closed);
+  if(closed)b.innerHTML=`<h1>🔒 Cửa hàng đang tạm đóng</h1><p>${esc(siteSettings?.message||"Website đang tạm ngừng hoạt động để bảo trì.")}</p><p class="shop-closed-note">Trong thời gian này, bạn chỉ có thể xem lịch sử giao dịch và đơn hàng đã tạo. Chức năng mua hàng, nạp tiền và đặt đơn mới đang tạm khóa.</p><button class="primary" style="margin-top:12px;padding:12px 18px;border-radius:12px" onclick="openHistory()">📜 Xem lịch sử</button>`;
+ }
+ const nav=document.querySelectorAll(".bottom-nav button");
+ nav.forEach((button,index)=>{const disabled=closed&&index!==2;button.disabled=disabled;button.setAttribute("aria-disabled",String(disabled));button.classList.toggle("active",closed&&index===2)});
+ authButtons();
+}
 async function refreshUser(){
  if(!sb)return;
  let {data:{user}}=await sb.auth.getUser();
@@ -177,14 +322,185 @@ async function refreshUser(){
  renderSiteState();
  if(currentProfile?.banned_until&&new Date(currentProfile.banned_until)>new Date())showBan();
 }
-async function signOut(){await sb.auth.signOut();currentUser=null;currentProfile=null;authButtons();toast("Đã đăng xuất")}
-function openAuth(mode="login"){openModal(`<div class="modal-head"><h2>${mode==="login"?"Đăng nhập":"Tạo tài khoản"}</h2><button class="close" onclick="closeModal()">×</button></div>${mode==="register"?`<div class="field"><label>Tên tài khoản</label><input id="authUser" placeholder="Tên hiển thị"></div>`:""}<div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="email@example.com"></div><div class="field"><label>Mật khẩu</label><input id="authPass" type="password" placeholder="Ít nhất 6 ký tự"></div><button class="primary" style="width:100%;padding:13px;border-radius:13px" onclick="${mode==="login"?"login()":"register()"}">${mode==="login"?"Đăng nhập":"Đăng ký"}</button>`)}
-async function register(){let username=document.querySelector("#authUser").value.trim(),email=document.querySelector("#authEmail").value.trim(),password=document.querySelector("#authPass").value;if(!username||!email||password.length<6)return toast("Nhập đủ thông tin, mật khẩu ít nhất 6 ký tự","danger");let {data,error}=await sb.auth.signUp({email,password,options:{data:{username,bd_shop:"true"}}});if(error)return toast(error.message,"danger");closeModal();toast(data.session?"Đăng ký thành công":"Đăng ký thành công, kiểm tra email nếu Supabase đang bật xác minh","success");await refreshUser()}
-async function login(){let email=document.querySelector("#authEmail").value.trim(),password=document.querySelector("#authPass").value;let {error}=await sb.auth.signInWithPassword({email,password});if(error)return toast(error.message,"danger");let {data:{user}}=await sb.auth.getUser();let p=await sb.from("bd_shop_profiles").select("id").eq("id",user.id).maybeSingle();if(!p.data)return sb.auth.signOut().then(()=>toast("Tài khoản này chưa đăng ký trên BD Roblox Shop mới.","danger"));closeModal();await refreshUser();toast("Đăng nhập thành công","success")}
-function showBan(){let until=new Date(currentProfile.banned_until);openModal(`<div class="modal-head"><h2>🚫 Tài Khoản Đã Bị Khóa</h2></div><div class="result"><h3>${esc(currentProfile.ban_message||"Tài khoản đã bị khóa.")}</h3><p>Thời gian còn lại: <b id="countdown"></b></p></div>`);let timer=setInterval(()=>{let s=Math.max(0,until-new Date()),t=Math.floor(s/1000),d=Math.floor(t/86400);t%=86400;let h=Math.floor(t/3600);t%=3600;let m=Math.floor(t/60),sec=t%60,el=document.querySelector("#countdown");if(el)el.textContent=`${d} ngày ${h} giờ ${m} phút ${sec} giây`;if(!s){clearInterval(timer);closeModal();refreshUser()}},1000)}
-async function loadCategories(){if(!sb)return;let {data,error}=await sb.from("bd_shop_categories").select("*").eq("active",true).order("created_at",{ascending:false});let box=document.querySelector("#categories");if(error){box.innerHTML=`<div class="empty">Không tải được danh mục: ${esc(error.message)}</div>`;return}if(!data?.length){box.innerHTML=`<div class="empty">Chưa có danh mục nào.</div>`;return}box.innerHTML=data.map(c=>{let hasDiscount=Number(c.discount_price)>0&&Number(c.discount_price)<Number(c.price);return `<article class="card">${c.image_url?`<img src="${esc(c.image_url)}" alt="">`:`<div style="height:155px;background:#f7eaea;display:grid;place-items:center;font-size:45px">🎁</div>`}<div class="card-body"><h3>${esc(c.name)}</h3><div>${hasDiscount?`<span class="discount-old">${money(c.price)}</span><span class="discount-new">${money(c.discount_price)}</span><span class="discount-badge">Giảm ${Math.round((1-Number(c.discount_price)/Number(c.price))*100)}%</span>`:`<span class="price">${money(c.price)}</span>`}</div><p class="muted">${esc(c.note||"")}</p><div class="actions"><button class="primary" onclick="openBag('${c.id}')">🎁 Xé túi</button></div></div></article>`}).join("")}
+async function signOut(){
+ try{if(sb)await sb.auth.signOut();}catch(e){const x=shopError(e);return showNotice(x.title,x.message,"error");}
+ if(banCountdownTimer){clearInterval(banCountdownTimer);banCountdownTimer=null;}
+ currentUser=null;currentProfile=null;closeModal();authButtons();renderSiteState();
+ showNotice("Đã đăng xuất","Bạn đã đăng xuất khỏi BD Roblox Shop.","success");
+}
+function openAuth(mode="login"){openModal(`<div class="modal-head"><h2>${mode==="login"?"Đăng nhập":"Tạo tài khoản"}</h2><button class="close" onclick="closeModal()">×</button></div>${mode==="register"?`<div class="field"><label>Tên tài khoản</label><input id="authUser" placeholder="Tên hiển thị"></div>`:""}<div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="email@example.com"></div><div class="field"><label>Mật khẩu</label><input id="authPass" type="password" placeholder="Ít nhất 6 ký tự"></div><button class="primary" style="width:100%;padding:13px;border-radius:13px" onclick="${mode==="login"?"login(this)":"register(this)"}">${mode==="login"?"Đăng nhập":"Đăng ký"}</button>`)}
+async function register(button=null){
+ const username=document.querySelector("#authUser")?.value.trim()||"";
+ const email=document.querySelector("#authEmail")?.value.trim()||"";
+ const password=document.querySelector("#authPass")?.value||"";
+ if(!username||!email||password.length<6)return showNotice("Thiếu hoặc chưa đúng thông tin","Vui lòng nhập tên, email hợp lệ và mật khẩu ít nhất 6 ký tự.","warning");
+ const release=setButtonBusy(button,"Đang tạo tài khoản...");if(button&&!release)return;
+ try{
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:{username,bd_shop:"true"}}});
+  if(error){const e=shopError(error);showNotice(e.title,e.message,"error");return;}
+  closeModal();showNotice("Đăng ký thành công",data.session?"Tài khoản đã được tạo và bạn có thể bắt đầu sử dụng.":"Tài khoản đã được tạo. Hãy kiểm tra email để xác minh nếu hệ thống yêu cầu.","success");
+  await refreshUser();
+ }catch(e){const x=shopError(e);showNotice(x.title,x.message,"error");}
+ finally{if(release)release();}
+}
+async function login(button=null){
+ const email=document.querySelector("#authEmail")?.value.trim()||"";
+ const password=document.querySelector("#authPass")?.value||"";
+ if(!email||!password)return showNotice("Thiếu thông tin","Vui lòng nhập email và mật khẩu.","warning");
+ const release=setButtonBusy(button,"Đang đăng nhập...");if(button&&!release)return;
+ try{
+  const {error}=await sb.auth.signInWithPassword({email,password});
+  if(error){const x=shopError(error);showNotice(x.title,x.message,"error");return;}
+  const {data:{user}}=await sb.auth.getUser();
+  const p=await sb.from("bd_shop_profiles").select("id").eq("id",user.id).maybeSingle();
+  if(!p.data){await sb.auth.signOut();showNotice("Không tìm thấy hồ sơ","Tài khoản này chưa đăng ký trên BD Roblox Shop.","error");return;}
+  closeModal();await refreshUser();
+  if(currentProfile?.banned_until&&new Date(currentProfile.banned_until)>new Date())return showBan();
+  showNotice("Đăng nhập thành công","Chào mừng bạn quay lại BD Roblox Shop.","success");
+ }catch(e){const x=shopError(e);showNotice(x.title,x.message,"error");}
+ finally{if(release)release();}
+}
+let banCountdownTimer=null;
+function showBan(){
+ if(!currentProfile?.banned_until)return;
+ const until=new Date(currentProfile.banned_until);
+ if(banCountdownTimer){clearInterval(banCountdownTimer);banCountdownTimer=null;}
+ openModal(`<div class="notice-shell error"><div class="notice-ring"><div class="notice-mark">!</div></div><h2>Tài khoản đang bị khóa</h2><p>${esc(currentProfile.ban_message||"Tài khoản của bạn đã bị khóa. Nếu cần hỗ trợ, vui lòng liên hệ quản trị viên.")}</p><p>Thời gian còn lại: <b id="countdown">Đang tính...</b></p><button class="primary notice-action" onclick="signOut()">Đăng xuất</button></div>`);
+ const tick=()=>{
+  const ms=Math.max(0,until.getTime()-Date.now());
+  let t=Math.floor(ms/1000);const d=Math.floor(t/86400);t%=86400;const h=Math.floor(t/3600);t%=3600;const m=Math.floor(t/60),sec=t%60;
+  const el=document.querySelector("#countdown");if(el)el.textContent=`${d} ngày ${h} giờ ${m} phút ${sec} giây`;
+  if(ms<=0){clearInterval(banCountdownTimer);banCountdownTimer=null;closeModal();refreshUser();}
+ };
+ tick();banCountdownTimer=setInterval(tick,1000);
+}
+async function loadCategories(){
+ if(!sb)return;
+ const {data,error}=await sb.from("bd_shop_categories").select("*").eq("active",true).order("created_at",{ascending:false});
+ const box=document.querySelector("#categories");
+ if(!box)return;
+ if(error){box.innerHTML=`<div class="empty">Không tải được danh mục: ${esc(shopError(error).message)}</div>`;return;}
+ accountCategoriesCache=data||[];
+ if(!accountCategoriesCache.length){box.innerHTML=`<div class="empty">Chưa có danh mục tài khoản nào.</div>`;return;}
+ box.innerHTML=accountCategoriesCache.map(c=>{
+  const hasDiscount=Number(c.discount_price)>0&&Number(c.discount_price)<Number(c.price);
+  return `<article class="card">${c.image_url?`<img src="${esc(c.image_url)}" alt="${esc(c.name)}">`:`<div style="height:155px;background:#f7eaea;display:grid;place-items:center;font-size:45px">🎮</div>`}<div class="card-body"><h3>${esc(c.name)}</h3><div>${hasDiscount?`<span class="discount-old">${money(c.price)}</span><span class="discount-new">${money(c.discount_price)}</span><span class="discount-badge">Giảm ${Math.round((1-Number(c.discount_price)/Number(c.price))*100)}%</span>`:`<span class="price">${money(c.price)}</span>`}</div><p class="muted">${esc(c.note||"")}</p><div class="actions"><button class="primary" onclick="buyRandomAccount('${c.id}',this)">Mua tài khoản</button></div></div></article>`;
+ }).join("");
+}
+async function viewAccountCategory(id){
+ let c=accountCategoriesCache.find(x=>String(x.id)===String(id));
+ if(!c){
+  const {data,error}=await sb.from("bd_shop_categories").select("*").eq("id",id).eq("active",true).maybeSingle();
+  if(error){const e=shopError(error);return showNotice(e.title,e.message,"error");}
+  c=data;
+ }
+ if(!c)return showNotice("Không tìm thấy danh mục","Danh mục này không còn hoạt động hoặc đã bị xóa.","warning");
+ const hasDiscount=Number(c.discount_price)>0&&Number(c.discount_price)<Number(c.price);
+ const price=hasDiscount?c.discount_price:c.price;
+ openModal(`<div class="modal-head"><h2>🎮 ${esc(c.name)}</h2><button class="close" onclick="closeModal()">×</button></div>${c.image_url?`<img src="${esc(c.image_url)}" alt="${esc(c.name)}" style="width:100%;max-height:230px;object-fit:cover;border-radius:14px;margin-bottom:12px">`:""}<p>${esc(c.note||"Chưa có mô tả cho danh mục này.")}</p><div class="admin-item"><b>Giá bán</b><div>${hasDiscount?`<span class="discount-old">${money(c.price)}</span> `:""}<span class="price">${money(price)}</span></div><p class="small muted" style="margin-bottom:0">Tài khoản được hệ thống cấp sau khi giao dịch thành công.</p></div><div class="actions"><button class="primary" style="flex:1" onclick="buyRandomAccount('${c.id}',this)">Mua tài khoản</button><button onclick="closeModal()">Đóng</button></div>`);
+}
+async function buyRandomAccount(categoryId,button=null){
+ if(!currentUser)return openAuthChoice();
+ if(isShopClosedForVisitor())return showNotice("Cửa hàng đang tạm đóng","Hiện tại chưa thể mua tài khoản. Vui lòng quay lại sau.","warning");
+ if(currentProfile?.banned_until&&new Date(currentProfile.banned_until)>new Date())return showBan();
+ let category=accountCategoriesCache.find(x=>String(x.id)===String(categoryId));
+ const fresh=await sb.from("bd_shop_categories").select("*").eq("id",categoryId).eq("active",true).maybeSingle();
+ if(fresh.error){const e=shopError(fresh.error);return showNotice(e.title,e.message,"error");}
+ if(!fresh.data)return showNotice("Danh mục không còn hoạt động","Danh mục tài khoản này đã bị ẩn hoặc xóa. Vui lòng tải lại trang.","warning");
+ category=fresh.data;
+ window.__bdAccountPurchase={category,button,promoCode:"",promo:null,processing:false};
+ showAccountDiscountQuestion();
+}
+function showAccountDiscountQuestion(){
+ const state=window.__bdAccountPurchase;
+ if(!state?.category)return;
+ openModal(`<div class="modal-head"><h2>🏷️ Mã giảm giá</h2><button class="close" onclick="cancelAccountPurchase()">×</button></div><p>Bạn có muốn nhập mã giảm giá cho tài khoản <b>${esc(state.category.name)}</b> không?</p><p class="muted">Mã giảm giá không bắt buộc. Bạn có thể bỏ qua để tiếp tục mua.</p><div class="actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="primary" onclick="showAccountDiscountInput()">Có, nhập mã</button><button onclick="skipAccountDiscount()">Không, tiếp tục</button></div>`);
+}
+function showAccountDiscountInput(errorMessage="",currentCode=""){
+ const state=window.__bdAccountPurchase;
+ if(!state?.category)return;
+ openModal(`<div class="modal-head"><h2>🏷️ Nhập mã giảm giá</h2><button class="close" onclick="cancelAccountPurchase()">×</button></div><p>Danh mục: <b>${esc(state.category.name)}</b></p>${errorMessage?`<div class="notice" style="color:#a90000;background:#fff0f0">${esc(errorMessage)}</div>`:""}<div class="field"><label for="accountPromoCode">Mã giảm giá</label><input id="accountPromoCode" maxlength="64" autocomplete="off" placeholder="Nhập mã giảm giá" value="${esc(currentCode)}"></div><p class="small muted">Mã sẽ được kiểm tra trước khi xác nhận mua.</p><div class="actions"><button class="primary" style="flex:1" onclick="applyAccountDiscount()">Áp dụng mã</button><button onclick="skipAccountDiscount()">Bỏ qua</button></div>`);
+ document.querySelector("#accountPromoCode")?.focus();
+}
+function skipAccountDiscount(){
+ const state=window.__bdAccountPurchase;
+ if(!state?.category)return;
+ state.promoCode="";state.promo=null;
+ showAccountPurchaseConfirmation();
+}
+async function applyAccountDiscount(){
+ const state=window.__bdAccountPurchase;
+ if(!state?.category||state.processing)return;
+ const code=(document.querySelector("#accountPromoCode")?.value||"").trim().toUpperCase();
+ if(!code)return showAccountDiscountInput("Vui lòng nhập mã giảm giá hoặc chọn Bỏ qua.","");
+ const applyButton=[...document.querySelectorAll("#modalBox button")].find(b=>b.textContent.includes("Áp dụng mã"));
+ if(applyButton){applyButton.disabled=true;applyButton.textContent="Đang kiểm tra...";}
+ try{
+  const {data,error}=await sb.rpc("bd_shop_validate_discount",{p_code:code,p_category_id:state.category.id});
+  if(error)throw error;
+  const promo=Array.isArray(data)?data[0]:data;
+  if(!promo)throw new Error("Mã giảm giá không hợp lệ hoặc đã hết lượt sử dụng.");
+  state.promoCode=code;state.promo=promo;
+  showAccountPurchaseConfirmation();
+ }catch(error){
+  const message=String(error?.message||error||"");
+  showAccountDiscountInput(message.toUpperCase().includes("INVALID")||message.toUpperCase().includes("PROMO")||message.toUpperCase().includes("DISCOUNT")?"Mã giảm giá không hợp lệ hoặc đã hết lượt sử dụng.":message||"Không thể kiểm tra mã giảm giá. Vui lòng thử lại.",code);
+ }
+}
+function showAccountPurchaseConfirmation(){
+ const state=window.__bdAccountPurchase;
+ if(!state?.category)return;
+ const category=state.category;
+ const original=Number(category.price)||0;
+ const base=Number(category.discount_price)>0&&Number(category.discount_price)<original?Number(category.discount_price):original;
+ const discount=Math.min(base,Math.max(0,Number(state.promo?.discount_amount)||0));
+ const total=Math.max(0,base-discount);
+ const baseLine=base<original?`<span class="discount-old">${money(original)}</span> `:"";
+ const promoLine=state.promo?`<p><b>Mã giảm giá:</b> ${esc(state.promoCode)} · Giảm <span class="success">${money(discount)}</span></p>`:`<p><b>Mã giảm giá:</b> Không sử dụng</p>`;
+ openModal(`<div class="modal-head"><h2>🛒 Xác nhận mua</h2><button class="close" onclick="cancelAccountPurchase()">×</button></div><p><b>Tên tài khoản:</b> ${esc(category.name)}</p><p><b>Giá:</b> ${baseLine}<span class="discount-new">${money(base)}</span></p>${promoLine}<p><b>Thanh toán:</b> <span class="discount-new">${money(total)}</span></p><p class="muted">Bạn có chắc chắn mua không? Số dư chỉ bị trừ khi giao dịch thành công.</p><div class="actions" style="display:grid;grid-template-columns:1fr 1fr"><button onclick="cancelAccountPurchase()">Hủy</button><button class="primary" onclick="executeAccountPurchase()">Xác nhận</button></div>`);
+}
+function cancelAccountPurchase(){
+ const state=window.__bdAccountPurchase;
+ if(state?.processing)return;
+ window.__bdAccountPurchase=null;
+ closeModal();
+}
+async function executeAccountPurchase(){
+ const state=window.__bdAccountPurchase;
+ if(!state?.category||state.processing)return;
+ if(!currentUser)return openAuthChoice();
+ if(isShopClosedForVisitor())return showNotice("Cửa hàng đang tạm đóng","Hiện tại chưa thể mua tài khoản. Vui lòng quay lại sau.","warning");
+ if(currentProfile?.banned_until&&new Date(currentProfile.banned_until)>new Date())return showBan();
+ state.processing=true;
+ const release=state.button?setButtonBusy(state.button,"Đang mua..."):null;
+ if(state.button&&!release){state.processing=false;return;}
+ openModal(`<div class="notice-shell warning"><div class="notice-ring"><div class="notice-mark">…</div></div><h2>Đang xử lý giao dịch</h2><p>Vui lòng không đóng trang trong lúc hệ thống kiểm tra và cấp tài khoản.</p></div>`);
+ try{
+  const {data,error}=await sb.rpc("bd_shop_open_random_account_discount",{p_category_id:state.category.id,p_promo_code:state.promoCode||null});
+  if(error)throw error;
+  const item=Array.isArray(data)?data[0]:data;
+  const username=item?.username??item?.account??"";
+  const password=item?.password??"";
+  if(!username){
+   window.__bdAccountPurchase=null;
+   showNotice("Cần kiểm tra giao dịch","Máy chủ chưa trả về thông tin tài khoản. Vui lòng kiểm tra lịch sử mua hoặc liên hệ quản trị viên trước khi thử mua lại để tránh giao dịch trùng.","warning");
+   return;
+  }
+  await refreshWallet();
+  window.__bdAccountPurchase=null;
+  const charged=item?.amount!=null?Number(item.amount):null;
+  closeModal();
+  openModal(`<div class="notice-shell success"><div class="notice-ring"><div class="notice-mark">✓</div></div><h2>Mua tài khoản thành công</h2><p>Giao dịch đã hoàn tất. Mật khẩu được ẩn sẵn để bảo vệ thông tin.</p></div><div class="admin-item"><b>Tên đăng nhập</b><div class="cred-row"><div class="credential account-name-value" style="margin:8px 0">${esc(username)}</div><div class="cred-actions"><button class="cred-btn" type="button" onclick="copyCredential(this.dataset.copyValue)" data-copy-value="${esc(username)}" aria-label="Sao chép tên đăng nhập" title="Sao chép tên đăng nhập">${copyIconMarkup()}</button></div></div></div><div class="admin-item"><b>Mật khẩu</b>${password?`<div class="cred-row"><div class="credential password-text is-hidden" data-password="${esc(password)}">••••••••</div><div class="cred-actions"><button class="cred-btn" type="button" onclick="togglePassword(this)" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">${eyeIconMarkup(false)}</button><button class="cred-btn" type="button" onclick="copyCredential(this.closest('.cred-row').querySelector('.password-text').dataset.password)" aria-label="Sao chép mật khẩu" title="Sao chép mật khẩu">${copyIconMarkup()}</button></div></div>`:`<div class="credential" style="margin:8px 0">Không được hệ thống trả về</div>`}</div>${charged!==null&&Number.isFinite(charged)?`<p class="muted">Số tiền đã trừ: <b>${money(charged)}</b></p>`:""}<div class="actions"><button class="primary" style="width:100%" onclick="closeModal();openRandomHistory()">Xem lịch sử mua</button><button style="width:100%" onclick="closeModal()">Đóng</button></div>`);
+ }catch(error){
+  const e=shopError(error);
+  window.__bdAccountPurchase=null;
+  showNotice(e.title,e.message,"error");
+ }finally{
+  state.processing=false;
+  if(release)release();
+ }
+}
 async function copyCredential(value){
-  value=String(value??'');
   try{
     if(navigator.clipboard && window.isSecureContext){
       await navigator.clipboard.writeText(value);
@@ -209,37 +525,54 @@ async function copyCredential(value){
   }catch(e){}
   toast('Không thể sao chép. Hãy nhấn giữ để sao chép.','danger');
 }
+function copyIconMarkup(){
+ return `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>`;
+}
+function servicePasswordEyeIcon(visible=false){
+ return visible?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7C3.85 7.77 7.68 5 12 5s8.15 2.77 9.94 6.65a1 1 0 0 1 0 .7C20.15 16.23 16.32 19 12 19s-8.15-2.77-9.94-6.65Z"/><circle cx="12" cy="12" r="3"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.58 10.58a2 2 0 0 0 2.83 2.83"/><path d="M9.88 5.24A10.7 10.7 0 0 1 12 5c4.32 0 8.15 2.77 9.94 6.65a1 1 0 0 1 0 .7 10.8 10.8 0 0 1-3.08 4.1M6.61 6.61A10.8 10.8 0 0 0 2.06 11.65a1 1 0 0 0 0 .7C3.85 16.23 7.68 19 12 19c1.05 0 2.06-.16 3.01-.45"/></svg>`;
+}
+function toggleServicePasswordInput(button){
+ const input=button.closest('.service-password-wrap')?.querySelector('input');
+ if(!input)return;
+ const visible=input.type==='password';
+ input.type=visible?'text':'password';
+ button.innerHTML=servicePasswordEyeIcon(visible);
+ button.setAttribute('aria-label',visible?'Ẩn mật khẩu':'Hiện mật khẩu');
+ button.title=visible?'Ẩn mật khẩu':'Hiện mật khẩu';
+}
+function eyeIconMarkup(visible=false){
+ return visible?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11.2 11.2 0 0 1 12 5c6.5 0 10 7 10 7a15.7 15.7 0 0 1-3.1 4.1"/><path d="M6.6 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.3 4.1-.9"/></svg>`;
+}
 function togglePassword(btn){
-  const el=btn.closest('.cred-row').querySelector('.password-text');
+  const el=btn.closest('.cred-row')?.querySelector('.password-text');
   if(!el)return;
   const hidden=el.classList.toggle('is-hidden');
   el.textContent=hidden?'••••••••':el.dataset.password;
-  btn.textContent=hidden?'👁️':'🙈';
+  btn.innerHTML=eyeIconMarkup(!hidden);
+  btn.setAttribute('aria-label',hidden?'Hiện mật khẩu':'Ẩn mật khẩu');
+  btn.setAttribute('title',hidden?'Hiện mật khẩu':'Ẩn mật khẩu');
 }
 
-async function openBag(id){if(!currentUser)return openAuth("login");await refreshUser();if(currentProfile?.banned_until&&new Date(currentProfile.banned_until)>new Date())return showBan();if(siteSettings?.is_closed&&currentProfile?.role!=="admin")return toast("Website đang đóng","danger");let {data,error}=await sb.from("bd_shop_categories").select("*").eq("id",id).single();if(error)return toast(error.message,"danger");let hasDiscount=Number(data.discount_price)>0&&Number(data.discount_price)<Number(data.price);let price=hasDiscount?Number(data.discount_price):Number(data.price);openModal(`<div class="modal-head"><h2>🎁 ${esc(data.name)}</h2><button class="close" onclick="closeModal()">×</button></div><p>${esc(data.note||"")}</p><p>${hasDiscount?`<span class="discount-old">${money(data.price)}</span><span class="discount-new">${money(price)}</span><span class="discount-badge">Giảm ${Math.round((1-price/Number(data.price))*100)}%</span>`:`<span class="price">${money(price)}</span>`}</p><p class="muted">Hệ thống sẽ chọn ngẫu nhiên 1 acc còn hàng.</p><div class="promo-box"><label><b>Nhập mã giảm giá</b></label><input id="promoCode" placeholder="Ví dụ: ABC"><div class="small muted" style="margin-top:7px">Mã giảm giá không bắt buộc.</div></div><button class="primary" style="width:100%;padding:14px;border-radius:13px" onclick="confirmRandom('${id}')">🔥 MUA</button>`)}
-async function confirmRandom(categoryId){let code=(document.querySelector('#promoCode')?.value||'').trim().toUpperCase();let {data,error}=await sb.from('bd_shop_categories').select('*').eq('id',categoryId).single();if(error)return toast(error.message,'danger');let base=Number(data.discount_price)>0&&Number(data.discount_price)<Number(data.price)?Number(data.discount_price):Number(data.price);let finalPrice=base;let promo=null;if(code){let r=await sb.rpc('bd_shop_validate_discount',{p_code:code,p_category_id:categoryId});if(r.error)return toast(r.error.message,'danger');promo=r.data?.[0]||r.data;if(!promo)return toast('Mã giảm giá không hợp lệ','danger');finalPrice=Math.max(0,base-Number(promo.discount_amount||0));}openModal(`<div class="modal-head"><h2>🛒 Xác nhận mua</h2><button class="close" onclick="closeModal()">×</button></div><p><b>Tên Túi mù:</b> ${esc(data.name)}</p><p><b>Giá:</b> ${hasDiscountFor(data)?`<span class="discount-old">${money(data.price)}</span>`:''}<span class="discount-new">${money(base)}</span></p>${code?`<p><b>Mã giảm giá:</b> ${esc(code)} · Giảm ${money(promo?.discount_amount||0)}</p>`:''}<p><b>Thanh toán:</b> <span class="discount-new">${money(finalPrice)}</span></p><p class="muted">Bạn có chắc chắn mua không?</p><div class="actions" style="display:grid;grid-template-columns:1fr 1fr"><button onclick="openBag('${categoryId}')">Hủy</button><button class="primary" onclick='openRandom(${JSON.stringify(categoryId)},${JSON.stringify(code)})'>Xác nhận</button></div>`)}
 function hasDiscountFor(data){return Number(data.discount_price)>0&&Number(data.discount_price)<Number(data.price)}
-async function openRandom(categoryId,promoCode=''){let {data,error}=await sb.rpc('bd_shop_open_random_account_discount',{p_category_id:categoryId,p_promo_code:promoCode||null});if(error){let m=error.message.includes('OUT_OF_STOCK')?'Danh mục này đã hết acc.':error.message.includes('INSUFFICIENT_BALANCE')?'Số dư không đủ.':error.message.includes('SITE_CLOSED')?'Website đang đóng.':error.message.includes('BANNED')?'Tài khoản đang bị khóa.':error.message;return toast(m,'danger')}let x=data?.[0];if(!x)return toast('Không nhận được tài khoản','danger');openModal(`<div class="modal-head"><h2>🎉 Xé thành công!</h2></div><div class="result"><p><b>Tài khoản</b></p><div class="cred-row"><div class="credential">${esc(x.username)}</div><div class="cred-actions"><button class="cred-btn" onclick='copyCredential(${JSON.stringify(x.username)})'>📋 Sao chép</button></div></div><p><b>Mật khẩu</b></p><div class="cred-row"><div class="credential password-text is-hidden" data-password="${esc(x.password)}">••••••••</div><div class="cred-actions"><button class="cred-btn" onclick="togglePassword(this)">👁️</button><button class="cred-btn" onclick='copyCredential(${JSON.stringify(x.password)})'>📋 Sao chép</button></div></div><p class="muted">Đã trừ ${money(x.amount)}.</p></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="closeModal();refreshUser()">Đã nhận</button>`);toast('Xé túi thành công 🎉','success');await refreshUser()}
 function openTopup(){
+ if(isShopClosedForVisitor())return showNotice("Cửa hàng đang đóng","Chức năng nạp tiền tạm ngừng. Bạn vẫn có thể xem lịch sử.","warning");
  if(!currentUser)return openAuth("login");
- if(siteSettings?.is_closed&&currentProfile?.role!=="admin")return toast("Website đang đóng","danger");
  location.href="nap-tien.html";
 }
 async function submitTopup(){let card_type=document.querySelector("#cardType").value,card_value=+document.querySelector("#cardValue").value,serial=document.querySelector("#serial").value.trim(),code=document.querySelector("#cardCode").value.trim();if(!serial||!code)return toast("Nhập Serial và mã nạp","danger");let {error}=await sb.rpc("bd_shop_submit_topup",{p_card_type:card_type,p_card_value:card_value,p_serial:serial,p_code:code});if(error)return toast(error.message,"danger");closeModal();toast("Đã gửi thẻ cho Admin xử lý","success")}
 async function openHistory(){
  if(!currentUser)return openAuth("login");
- openModal(`<div class="modal-head"><h2>📜 Lịch sử</h2><button class="close" onclick="closeModal()">×</button></div><div class="actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="openRandomHistory()">🎁 Lịch sử random acc</button><button onclick="openTopupHistory()">💳 Lịch sử nạp thẻ</button><button onclick="openOrderHistory()">🧾 Lịch sử đặt đơn</button></div>`);
+ openModal(`<div class="modal-head"><h2>📜 Lịch sử giao dịch</h2><button class="close" onclick="closeModal()">×</button></div><p class="muted">Chọn loại lịch sử cần xem.</p><div class="actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="openRandomHistory()">🎁 Lịch sử mua tài khoản</button><button onclick="openTopupHistory()">💳 Lịch sử nạp tiền</button><button onclick="openOrderHistory()">🧾 Lịch sử đặt đơn</button></div>`);
 }
 function historyHead(title){return `<div class="modal-head"><h2>${title}</h2><button class="close" onclick="closeModal()">×</button></div>`}
 async function openRandomHistory(){
  if(!currentUser)return openAuth("login");
- openModal(historyHead("🎁 Lịch sử random acc")+`<p class="muted">Đang tải...</p>`);
+ openModal(historyHead("🎮 Lịch sử tài khoản đã mua")+`<p class="muted">Đang tải...</p>`);
  // Dùng RPC lịch sử cũ của shop để không phụ thuộc quyền SELECT trực tiếp vào bảng random_history.
  const {data,error}=await sb.rpc("bd_shop_my_history");
- if(error)return openModal(historyHead("🎁 Lịch sử random acc")+`<p class="muted">${esc(error.message)}</p>`);
+ if(error){const x=shopError(error);return openModal(historyHead("🎮 Lịch sử tài khoản đã mua")+`<p class="muted">${esc(x.message)}</p>`);}
  const rows=(data||[]).filter(o=>o.username||o.password||o.category_name||o.amount!=null);
- openModal(historyHead("🎁 Lịch sử random acc")+(rows.length?rows.map(o=>{
+ openModal(historyHead("🎮 Lịch sử tài khoản đã mua")+(rows.length?rows.map(o=>{
    const username=o.username||"";
    const password=o.password||"";
    const price=o.amount!=null?money(o.amount):"0đ";
@@ -249,26 +582,22 @@ async function openRandomHistory(){
      <div><b>Giá:</b> ${price}</div>
      <div class="cred-row" style="margin-top:8px">
        <span><b>Tài khoản:</b></span>
-       <div class="credential"><code>${esc(username)}</code></div>
-       <div class="cred-actions"><button class="cred-btn" onclick='copyCredential(${JSON.stringify(username)})'>📋 Sao chép</button></div>
+       <div class="credential account-name-value"><code>${esc(username)}</code></div>
+       <div class="cred-actions"><button class="cred-btn" type="button" onclick="copyCredential(this.dataset.copyValue)" data-copy-value="${esc(username)}" aria-label="Sao chép tên đăng nhập" title="Sao chép tên đăng nhập">${copyIconMarkup()}</button></div>
      </div>
      <div class="cred-row">
        <span><b>Mật khẩu:</b></span>
-       <div class="credential password-text is-hidden" data-password="${esc(password)}">••••••••</div>
-       <div class="cred-actions">
-         <button class="cred-btn" onclick="togglePassword(this)">👁️</button>
-         <button class="cred-btn" onclick='copyCredential(${JSON.stringify(password)})'>📋 Sao chép</button>
-       </div>
+       ${password?`<div class="credential password-text is-hidden" data-password="${esc(password)}">••••••••</div><div class="cred-actions"><button class="cred-btn" type="button" onclick="togglePassword(this)" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">${eyeIconMarkup(false)}</button><button class="cred-btn" type="button" onclick="copyCredential(this.closest('.cred-row').querySelector('.password-text').dataset.password)" aria-label="Sao chép mật khẩu" title="Sao chép mật khẩu">${copyIconMarkup()}</button></div>`:`<div class="credential">Không có dữ liệu mật khẩu</div>`}
      </div>
    </div>`;
- }).join(""):"<p class='muted'>Chưa có lịch sử random acc.</p>"));
+ }).join(""):"<p class='muted'>Chưa có lịch sử mua tài khoản.</p>"));
 }
 async function openTopupHistory(){
  if(!currentUser)return openAuth("login");
  openModal(historyHead("💳 Lịch sử nạp thẻ")+`<p class="muted">Đang tải...</p>`);
  const [a,b]=await Promise.all([sb.from("bd_shop_topups").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}),sb.from("bd_shop_topup_history").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false})]);
  const data=[...(a.data||[]),...(b.data||[])].sort((x,y)=>new Date(y.created_at)-new Date(x.created_at));
- if(a.error&&b.error)return openModal(historyHead("💳 Lịch sử nạp thẻ")+`<p class="muted">${esc(a.error.message)}</p>`);
+ if(a.error&&b.error){const x=shopError(a.error);return openModal(historyHead("💳 Lịch sử nạp tiền")+`<p class="muted">${esc(x.message)}</p>`);}
  const status=s=>({pending:["Đang duyệt","warn"],success:["Thành công","success"],completed:["Hoàn thành","success"],rejected:["Đã từ chối","danger"],cancelled:["Đã hủy","danger"]}[s]||[s||"Không rõ",""]);
  openModal(historyHead("💳 Lịch sử nạp thẻ")+(data.length?data.map(o=>{let q=status(o.status);return `<div class="admin-item"><b>${esc(o.card_type||o.method||"Nạp thẻ")}</b> · ${money(o.card_value||o.amount||0)}<br><span class="status ${q[1]}">${q[0]}</span><br><span class="muted">${new Date(o.created_at).toLocaleString("vi-VN")}</span></div>`}).join(""):"<p class='muted'>Chưa có lịch sử nạp thẻ.</p>"));
 }
@@ -277,20 +606,23 @@ async function openTopupHistory(){
 async function openOrderHistory(){
  if(!currentUser)return openAuth("login");
  openModal(historyHead("🧾 Lịch sử đặt đơn")+`<p class="muted">Đang tải...</p>`);
- const {data,error}=await sb.rpc("bd_shop_my_service_orders");
- if(error)return openModal(historyHead("🧾 Lịch sử đặt đơn")+`<p class="muted">Không tải được lịch sử đặt đơn: ${esc(error.message)}</p>`);
+ const [ordersResult,updatesResult]=await Promise.all([sb.rpc("bd_shop_my_service_orders"),sb.rpc("bd_shop_my_service_order_updates")]);
+ const {data,error}=ordersResult;
+ if(error){const x=shopError(error);return openModal(historyHead("🧾 Lịch sử đặt đơn")+`<p class="muted">${esc(x.message)}</p>`);}
+ const updates=new Map((updatesResult.data||[]).map(u=>[String(u.order_id),u]));
  const rows=data||[];
- const st={pending:["Đang duyệt (Pending)","warn"],processing:["Đang làm (Processing)","warn"],completed:["Hoàn thành (Completed)","success"],cancelled:["Đã hủy (Cancelled)","danger"]};
- openModal(historyHead("🧾 Lịch sử đặt đơn")+(rows.length?rows.map(o=>{const q=st[o.status]||[o.status||"Không rõ",""];return `<div class="admin-item" style="margin-bottom:12px"><b>${esc(o.category_name||"Dịch vụ")}</b>${o.package_name?` · ${esc(o.package_name)}`:""}<br><b>Tài khoản:</b> <code>${esc(o.account||"")}</code><br><b>Giá:</b> <span class="price">${money(o.amount)}</span><br><span class="status ${q[1]}">${esc(q[0])}</span>${o.admin_note?`<br><span class="muted">Ghi chú Admin: ${esc(o.admin_note)}</span>`:""}<br><span class="small muted">${o.created_at?new Date(o.created_at).toLocaleString("vi-VN"):"Không rõ thời gian"}</span></div>`}).join(""):"<p class='muted'>Bạn chưa có lịch sử đặt đơn.</p>"));
+ const st={pending:["Đang chờ duyệt","warn"],processing:["Đang làm","warn"],completed:["Hoàn thành","success"],cancelled:["Đã hủy","danger"]};
+ openModal(historyHead("🧾 Lịch sử đặt đơn")+(rows.length?rows.map(o=>{const update=updates.get(String(o.id));const status=update?.status||o.status;const q=st[status]||[translateStatus(status),""];const adminNote=update?update.admin_note:o.admin_note;const changedAt=update?.updated_at||o.updated_at;const date=changedAt||o.created_at;return `<div class="admin-item" style="margin-bottom:12px"><b>${esc(o.category_name||"Dịch vụ")}</b>${o.package_name?` · ${esc(o.package_name)}`:""}<br><b>Tài khoản:</b> <code>${esc(o.account||"")}</code><br><b>Giá:</b> <span class="price">${money(o.amount)}</span><br><span class="status ${q[1]}">${esc(q[0])}</span>${adminNote?`<div class="notice" style="margin:10px 0 0"><b>Ghi chú từ shop</b><br>${esc(adminNote)}</div>`:""}<br><span class="small muted">${changedAt?"Cập nhật lần cuối: ":"Ngày đặt đơn: "}${date?new Date(date).toLocaleString("vi-VN"):"Không rõ thời gian"}</span></div>`}).join(""):"<p class='muted'>Bạn chưa có lịch sử đặt đơn.</p>"));
 }
 
 function openProfile(){
  if(!currentUser)return openAuth("login");
+ if(isShopClosedForVisitor())return openHistory();
  let w=currentProfile||{};
- openModal(`<div class="modal-head"><h2>👤 Tài khoản</h2><button class="close" onclick="closeModal()">×</button></div><p>Tên: <b>${esc(w.username||"")}</b></p><p>ID: <code>${esc(currentUser.id)}</code></p><p>Số dư: <b class="balance">${money(w.balance||0)}</b></p><h3 style="margin-top:18px">Lịch sử tài khoản</h3><div class="actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="openRandomHistory()">🎁 Random acc</button><button onclick="openTopupHistory()">💳 Nạp thẻ</button><button onclick="openOrderHistory()">🧾 Đặt đơn</button></div>`);
+ openModal(`<div class="modal-head"><h2>👤 Tài khoản</h2><button class="close" onclick="closeModal()">×</button></div><p>Tên: <b>${esc(w.username||"")}</b></p><p>ID: <code>${esc(currentUser.id)}</code></p><p>Số dư: <b class="balance">${money(w.balance||0)}</b></p><h3 style="margin-top:18px">Lịch sử tài khoản</h3><div class="actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="openRandomHistory()">🎁 Tài khoản</button><button onclick="openTopupHistory()">💳 Nạp tiền</button><button onclick="openOrderHistory()">🧾 Đặt đơn</button></div>`);
 }
 function openZalo(){openModal(`<div class="modal-head"><h2>💬 Zalo</h2><button class="close" onclick="closeModal()">×</button></div><p style="text-align:center">Quét mã QR để kết nối Zalo.</p><img class="qr" src="data:image/webp;base64,${QR_DATA}" alt="Zalo QR"><p class="small muted" style="text-align:center">QR lấy từ ảnh Zalo bạn đã gửi.</p>`)}
-async function openAdmin(){if(currentProfile?.role!=="admin")return toast("Không có quyền","danger");document.querySelector("#shop").classList.add("hidden");let a=document.querySelector("#admin");a.classList.remove("hidden");a.innerHTML=`<div class="hero"><h1>⚙ Admin Dashboard</h1><p>Quản lý shop, acc, nạp thẻ, người dùng và đóng/mở website.</p></div><div class="tabs"><button class="active" onclick="adminTab('cats',this)">Danh mục</button><button onclick="adminTab('tops',this)">Nạp thẻ</button><button onclick="adminTab('users',this)">Tài khoản</button><button onclick="adminTab('orders',this)">Đơn hàng</button><button onclick="adminTab('promos',this)">Mã giảm giá</button><button onclick="adminTab('site',this)">Website</button></div><div id="adminContent"></div>`;adminTab("cats",document.querySelector(".tabs button"))}
+async function openAdmin(){if(currentProfile?.role!=="admin")return toast("Không có quyền","danger");document.querySelector("#shop").classList.add("hidden");let a=document.querySelector("#admin");a.classList.remove("hidden");a.innerHTML=`<div class="hero"><h1>⚙ Bảng điều khiển quản trị</h1><p>Quản lý shop, acc, nạp thẻ, người dùng và đóng/mở website.</p></div><div class="tabs"><button class="active" onclick="adminTab('cats',this)">Danh mục</button><button onclick="adminTab('tops',this)">Nạp thẻ</button><button onclick="adminTab('users',this)">Tài khoản</button><button onclick="adminTab('orders',this)">Đơn hàng</button><button onclick="adminTab('promos',this)">Mã giảm giá</button><button onclick="adminTab('site',this)">Website</button></div><div id="adminContent"></div>`;adminTab("cats",document.querySelector(".tabs button"))}
 async function adminTab(tab,btn){
  if(tab==='serviceorders') tab='orders';
  if(tab==='servicecats') tab='cats';
@@ -302,7 +634,7 @@ async function adminTab(tab,btn){
   let rows=(data||[]).map(x=>{let hasDiscount=Number(x.discount_price)>0&&Number(x.discount_price)<Number(x.price);let priceHtml=hasDiscount?`<span class="discount-old">${money(x.price)}</span><span class="discount-new">${money(x.discount_price)}</span><span class="discount-badge">Giảm ${Math.round((1-Number(x.discount_price)/Number(x.price))*100)}%</span>`:`<span class="price">${money(x.price)}</span>`;return `<div class="admin-item"><div class="row"><div><b>${esc(x.name)}</b><br>${priceHtml}<br><span class="muted">${esc(x.note||"")}</span></div><div class="actions"><button onclick="editCategory('${x.id}')">Sửa</button><button onclick="manageCategory('${x.id}')">Acc</button><button onclick="discountCategory('${x.id}')">🏷️ Giảm giá</button><button class="danger-btn" onclick="deleteCategory('${x.id}')">Xóa</button></div></div></div>`}).join("");
   let {data:svc}=await sb.from("bd_shop_order_categories").select("*").order("created_at",{ascending:false});
   let srows=(svc||[]).map(x=>`<div class="admin-item"><div class="row"><div><b>🧾 ${esc(x.name)}</b><br><span class="muted">${esc(x.description||"")}</span></div><div class="actions"><button onclick="editServiceCategory('${x.id}')">Sửa</button><button onclick="manageServicePackages('${x.id}')">Gói giá</button><button class="danger-btn" onclick="deleteServiceCategory('${x.id}')">Xóa danh mục</button></div></div></div>`).join("");
-  c.innerHTML=`<h3>🎁 Túi mù</h3><div class="actions"><button class="primary" onclick="newCategory()">＋ Thêm danh mục</button></div>${rows||"<p>Chưa có danh mục.</p>"}<h3 style="margin-top:28px">🧾 Đặt đơn</h3><div class="actions"><button class="primary" onclick="newServiceCategory()">＋ Thêm dịch vụ</button></div>${srows||"<p>Chưa có dịch vụ.</p>"}`;
+  c.innerHTML=`<h3>🎁 Danh mục tài khoản</h3><div class="actions"><button class="primary" onclick="newCategory()">＋ Thêm danh mục</button></div>${rows||"<p>Chưa có danh mục.</p>"}<h3 style="margin-top:28px">🧾 Đặt đơn</h3><div class="actions"><button class="primary" onclick="newServiceCategory()">＋ Thêm dịch vụ</button></div>${srows||"<p>Chưa có dịch vụ.</p>"}`;
  }else if(tab==='tops'){
   let {data,error}=await sb.rpc("bd_shop_admin_topups");
   if(error){c.innerHTML=`<p>${esc(error.message)}</p>`;return}
@@ -318,8 +650,11 @@ async function adminTab(tab,btn){
   let serviceRows=(svc||[]).map(x=>`<div class="admin-item"><div class="row"><div><b>🧾 ${esc(x.name)}</b><br><span class="muted">${esc(x.description||"")}</span></div><div class="actions"><button onclick="editServiceCategory('${x.id}')">Sửa</button><button onclick="manageServicePackages('${x.id}')">Gói giá</button><button class="danger-btn" onclick="deleteServiceCategory('${x.id}')">Xóa danh mục</button></div></div></div>`).join("");
   let {data,error}=await sb.rpc("bd_shop_admin_service_orders");
   if(error){c.innerHTML=`<h3>🧾 Danh mục đặt đơn</h3><div class="actions"><button class="primary" onclick="newServiceCategory()">＋ Tạo danh mục đặt đơn</button></div>${serviceRows||"<p>Chưa có danh mục đặt đơn.</p>"}<hr style="margin:28px 0;border:0;border-top:1px solid #ddd"><h3>📦 Đơn hàng khách</h3><p>${esc(error.message)}</p>`;return}
-  const st={pending:["Đang duyệt (Pending)","warn"],processing:["Đang làm (Processing)","warn"],completed:["Hoàn thành (Completed)","success"],cancelled:["Đã hủy (Cancelled)","danger"]};
-  let orderRows=(data||[]).map(x=>{let q=st[x.status]||[x.status,""];return `<div class="admin-item"><b>${esc(x.username||x.user_id)}</b> · ${esc(x.category_name||"Dịch vụ")}<br>Gói: ${esc(x.package_name||"")}<br>TK: <code>${esc(x.account)}</code><br>MK: <code>${esc(x.password)}</code>${x.content?`<br>Nội dung: ${esc(x.content)}`:""}<br>Giá: <span class="price">${money(x.amount)}</span><br><span class="status ${q[1]}">${esc(q[0])}</span><div class="actions"><button onclick="adminSetServiceStatus('${x.id}','processing')">Đang làm</button><button onclick="adminSetServiceStatus('${x.id}','completed')">Hoàn thành</button><button class="danger-btn" onclick="adminSetServiceStatus('${x.id}','cancelled')">Đã hủy</button></div>${x.admin_note?`<span class="muted">${esc(x.admin_note)}</span>`:""}</div>`}).join("");
+  const st={pending:["Đang chờ duyệt","warn"],processing:["Đang làm","warn"],completed:["Hoàn thành","success"],cancelled:["Đã hủy","danger"]};
+  const auditResult=await sb.rpc('bd_shop_admin_service_order_updates');
+  if(auditResult.error)toast('Không tải được ghi chú/trạng thái cập nhật: '+String(auditResult.error.message||auditResult.error),'danger');
+  const auditMap=new Map((auditResult.data||[]).map(u=>[String(u.order_id),u]));
+  let orderRows=(data||[]).map(x=>{const audit=auditMap.get(String(x.id));const status=audit?.status||x.status;const adminNote=audit?audit.admin_note:x.admin_note;const q=st[status]||[status,""];const updatedAt=audit?.updated_at||x.updated_at;return `<div class="admin-item"><b>${esc(x.username||x.user_id)}</b> · ${esc(x.category_name||"Dịch vụ")}<br>Gói: ${esc(x.package_name||"")}<div class="cred-row"><b>Tài khoản:</b><div class="credential account-name-value service-order-account-value">${esc(x.account||"")}</div><div class="cred-actions"><button class="cred-btn" type="button" data-copy-value="${esc(x.account||"")}" onclick="copyCredential(this.dataset.copyValue)" aria-label="Sao chép tài khoản" title="Sao chép tài khoản">${copyIconMarkup()}</button></div></div>${x.password?`<div class="cred-row"><b>Mật khẩu:</b><div class="credential password-text is-hidden" data-password="${esc(x.password)}">••••••••</div><div class="cred-actions"><button class="cred-btn" type="button" onclick="togglePassword(this)" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">${eyeIconMarkup(false)}</button><button class="cred-btn" type="button" onclick="copyCredential(this.closest('.cred-row').querySelector('.password-text').dataset.password)" aria-label="Sao chép mật khẩu" title="Sao chép mật khẩu">${copyIconMarkup()}</button></div></div>`:""}${x.content?`<br>Nội dung: ${esc(x.content)}`:""}<br>Giá: <span class="price">${money(x.amount)}</span><br><span class="status ${q[1]}">${esc(q[0])}</span>${updatedAt?`<br><span class="small muted">Cập nhật: ${new Date(updatedAt).toLocaleString('vi-VN')}</span>`:""}<label class="service-admin-note-label" for="serviceAdminNote-${esc(x.id)}">Ghi chú admin (khách hàng sẽ nhìn thấy)</label><textarea class="service-admin-note" id="serviceAdminNote-${esc(x.id)}" placeholder="Nhập tiến độ hoặc lời nhắn cho khách...">${esc(adminNote||"")}</textarea><input type="hidden" id="serviceOrderStatus-${esc(x.id)}" value="${esc(status||"pending")}"><div class="actions"><button type="button" onclick="adminSetServiceStatus(this,'${x.id}','processing','${x.user_id}')">Đang làm</button><button type="button" onclick="adminSetServiceStatus(this,'${x.id}','completed','${x.user_id}')">Hoàn thành</button><button type="button" class="danger-btn" onclick="adminSetServiceStatus(this,'${x.id}','cancelled','${x.user_id}')">Hủy</button><button type="button" class="primary" onclick="adminSaveServiceNote(this,'${x.id}','${x.user_id}')">Lưu ghi chú</button></div></div>`}).join("");
   c.innerHTML=`<h3>🧾 Danh mục đặt đơn</h3><div class="actions"><button class="primary" onclick="newServiceCategory()">＋ Tạo danh mục đặt đơn</button></div>${serviceRows||"<p>Chưa có danh mục đặt đơn.</p>"}<hr style="margin:28px 0;border:0;border-top:1px solid #ddd"><h3>📦 Đơn hàng khách</h3>${orderRows||"<p>Chưa có đơn hàng.</p>"}`;
  }else if(tab==='promos'){
   let {data,error}=await sb.from("bd_shop_discount_codes").select("*").order("created_at",{ascending:false});
@@ -339,7 +674,34 @@ async function manageServicePackages(id){let {data:c}=await sb.from('bd_shop_ord
 function addServicePackage(id){openModal(`<div class="modal-head"><h2>＋ Thêm gói</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Tên gói</label><input id="spn" placeholder="1K TT"></div><div class="field"><label>Giá</label><input id="spp" type="number" placeholder="500000"></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="saveServicePackage('${id}')">Thêm gói</button>`)}
 async function saveServicePackage(id){let name=document.querySelector('#spn').value.trim(),price=+document.querySelector('#spp').value;if(!name||price<=0)return toast('Nhập tên và giá','danger');let {error}=await sb.from('bd_shop_order_packages').insert({category_id:id,name,price});if(error)return toast(error.message,'danger');toast('Đã thêm gói','success');manageServicePackages(id)}
 async function deleteServicePackage(pid,cid){if(!confirm('Xóa gói này?'))return;let {error}=await sb.from('bd_shop_order_packages').delete().eq('id',pid);if(error)return toast(error.message,'danger');toast('Đã xóa','success');manageServicePackages(cid)}
-async function adminSetServiceStatus(id,status){let note=status==='cancelled'?'Đơn đã bị hủy':status==='completed'?'Đơn đã hoàn thành':'Đơn đang được xử lý';let {error}=await sb.rpc('bd_shop_admin_set_service_order_status',{p_order_id:id,p_status:status,p_note:note});if(error)return toast(error.message,'danger');toast('Đã cập nhật đơn','success');adminTab('orders',document.querySelector('.tabs button:nth-child(4)'))}
+async function adminSetServiceStatus(button,id,status,userId){return saveAdminServiceOrderUpdate(button,id,userId,status)}
+async function adminSaveServiceNote(button,id,userId){const status=document.querySelector('#serviceOrderStatus-'+CSS.escape(String(id)))?.value||'pending';return saveAdminServiceOrderUpdate(button,id,userId,status)}
+async function saveAdminServiceOrderUpdate(button,id,userId,status){
+ const note=document.querySelector('#serviceAdminNote-'+CSS.escape(String(id)))?.value.trim()||'';
+ const originalText=button?.textContent||'Lưu';
+ if(button){button.disabled=true;button.textContent='Đang lưu...'}
+ try{
+  const {data,error}=await sb.rpc('bd_shop_admin_set_service_order_status_with_update',{p_order_id:id,p_user_id:userId,p_status:status,p_note:note||null});
+  if(error){
+   const message=String(error.message||error);
+   if(message.includes('bd_shop_admin_set_service_order_status_with_update')||message.includes('Could not find the function')){
+    toast('Chưa cài chức năng cập nhật đơn. Hãy chạy cap-nhat-trang-thai-don.sql trong Supabase SQL Editor.','danger');
+   }else if(message.toLowerCase().includes('admin_only')){
+    toast('Tài khoản hiện tại chưa có quyền quản trị.','danger');
+   }else{
+    toast('Không cập nhật được đơn: '+message,'danger');
+   }
+   return;
+  }
+  toast(status==='processing'?'Đơn đã chuyển sang Đang làm':status==='completed'?'Đã đánh dấu Hoàn thành':status==='cancelled'?'Đã hủy đơn':'Đã lưu ghi chú','success');
+  const tabButton=document.querySelector('.tabs button:nth-child(4)');
+  await adminTab('orders',tabButton);
+ }catch(error){
+  toast('Lỗi khi cập nhật đơn: '+String(error?.message||error),'danger');
+ }finally{
+  if(button&&button.isConnected){button.disabled=false;button.textContent=originalText}
+ }
+}
 function parsePromoExpiry(text){let v=String(text||'').trim();if(!v||/^(vĩnh viễn|vo han|vô hạn|không hết hạn)$/i.test(v))return null;let now=new Date();let m=v.match(/^(?:(\d+)\s*ngày)?\s*(?:(\d+)\s*giờ)?\s*(?:(\d+)\s*phút)?$/i);if(m&&[m[1],m[2],m[3]].some(Boolean)){let d=+m[1]||0,h=+m[2]||0,mi=+m[3]||0;if(d+h+mi<=0)return null;return new Date(now.getTime()+((d*86400+h*3600+mi*60)*1000)).toISOString()}let exact=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?$/);if(exact){let d=+exact[1],mo=+exact[2]-1,y=+exact[3],h=+(exact[4]||23),mi=+(exact[5]||59);return new Date(y,mo,d,h,mi,59).toISOString()}return undefined}
 function promoTimeHelp(){return 'Ví dụ: 1 giờ 5 phút · 2 ngày 3 giờ · 26/7/2027 23:59 · Vĩnh viễn'}
 function newPromo(){openModal(`<div class="modal-head"><h2>🏷️ Mã giảm giá mới</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Mã giảm</label><input id="pcode" placeholder="ABC"></div><div class="field"><label>Số lượt dùng</label><input id="pmax" type="number" min="1" placeholder="Để trống = vô hạn"></div><div class="field"><label>Thời gian</label><input id="pexp" placeholder="1 giờ 5 phút hoặc 26/7/2027 23:59"><div class="small muted">${promoTimeHelp()}</div></div><div class="field"><label>Số tiền giảm</label><input id="pamount" type="number" min="1" placeholder="10000"></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="savePromo()">Tạo mã</button>`)}
@@ -350,13 +712,19 @@ async function togglePromo(id,active){let {error}=await sb.from('bd_shop_discoun
 async function deletePromo(id){if(!confirm('Xóa mã giảm giá này?'))return;let {error}=await sb.from('bd_shop_discount_codes').delete().eq('id',id);if(error)return toast(error.message,'danger');toast('Đã xóa mã','success');openAdmin()}
 function discountCategory(id){sb.from('bd_shop_categories').select('*').eq('id',id).single().then(({data:c,error})=>{if(error)return toast(error.message,'danger');let current=Number(c.discount_price)>0?c.discount_price:'';openModal(`<div class="modal-head"><h2>🏷️ Giảm giá: ${esc(c.name)}</h2><button class="close" onclick="closeModal()">×</button></div><p>Giá gốc: <b>${money(c.price)}</b></p><div class="field"><label>Giá giảm</label><input id="dprice" type="number" min="0" max="${c.price}" value="${current}" placeholder="49000"></div><p class="small muted">Ví dụ giá gốc 50000, nhập 49000 → hiện 50000 gạch ngang và 49000 + phần trăm giảm.</p><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="saveDiscountCategory('${id}',${c.price})">Lưu giảm giá</button><button style="width:100%;padding:12px;border-radius:12px;margin-top:8px" onclick="saveDiscountCategory('${id}',${c.price},true)">Xóa giảm giá</button>`)} )}
 async function saveDiscountCategory(id,original,clear=false){let v=clear?null:Math.floor(+document.querySelector('#dprice').value);if(!clear&&(!Number.isFinite(v)||v<=0||v>=Number(original)))return toast('Giá giảm phải nhỏ hơn giá gốc','danger');let {error}=await sb.from('bd_shop_categories').update({discount_price:clear?null:v}).eq('id',id);if(error)return toast(error.message,'danger');closeModal();toast(clear?'Đã xóa giảm giá':'Đã lưu giảm giá','success');openAdmin();loadCategories()}
-function newCategory(){openModal(`<div class="modal-head"><h2>＋ Danh mục mới</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Tên</label><input id="cn" placeholder="Túi mù 99K"></div><div class="field"><label>Giá</label><input id="cp" type="number" value="99000"></div><div class="field"><label>Link ảnh</label><input id="ci" placeholder="https://..."></div><div class="field"><label>Ghi chú</label><textarea id="co"></textarea></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="saveCategory()">Tạo danh mục</button>`)}
+function newCategory(){openModal(`<div class="modal-head"><h2>＋ Danh mục mới</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Tên</label><input id="cn" placeholder="Danh mục tài khoản 99K"></div><div class="field"><label>Giá</label><input id="cp" type="number" value="99000"></div><div class="field"><label>Link ảnh</label><input id="ci" placeholder="https://..."></div><div class="field"><label>Ghi chú</label><textarea id="co"></textarea></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="saveCategory()">Tạo danh mục</button>`)}
 async function saveCategory(){let o={name:document.querySelector('#cn').value.trim(),price:+document.querySelector('#cp').value,image_url:document.querySelector('#ci').value.trim()||null,note:document.querySelector('#co').value.trim()||null};if(!o.name||!o.price)return toast('Nhập đủ tên và giá','danger');let {error}=await sb.from('bd_shop_categories').insert(o);if(error)return toast(error.message,'danger');closeModal();toast('Đã tạo danh mục','success');openAdmin();loadCategories()}
 async function editCategory(id){let {data:c,error}=await sb.from('bd_shop_categories').select('*').eq('id',id).single();if(error)return toast(error.message,'danger');openModal(`<div class="modal-head"><h2>✏️ Sửa danh mục</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Tên</label><input id="cn" value="${esc(c.name)}"></div><div class="field"><label>Giá</label><input id="cp" type="number" value="${c.price}"></div><div class="field"><label>Link ảnh</label><input id="ci" value="${esc(c.image_url||'')}"></div><div class="field"><label>Ghi chú</label><textarea id="co">${esc(c.note||'')}</textarea></div><label class="switch"><input id="ca" type="checkbox" ${c.active?'checked':''}> Hiển thị</label><br><button class="primary" style="width:100%;padding:13px;border-radius:12px;margin-top:12px" onclick="updateCategory('${id}')">Lưu</button>`)}
 async function updateCategory(id){let {error}=await sb.from('bd_shop_categories').update({name:document.querySelector('#cn').value.trim(),price:+document.querySelector('#cp').value,image_url:document.querySelector('#ci').value.trim()||null,note:document.querySelector('#co').value.trim()||null,active:document.querySelector('#ca').checked}).eq('id',id);if(error)return toast(error.message,'danger');closeModal();toast('Đã cập nhật','success');openAdmin();loadCategories()}
 async function deleteCategory(id){if(!confirm('Xóa danh mục này? Chỉ nên xóa danh mục không còn acc liên kết.'))return;let {error}=await sb.from('bd_shop_categories').delete().eq('id',id);if(error)return toast(error.message,'danger');toast('Đã xóa danh mục','success');openAdmin();loadCategories()}
-async function manageCategory(id){let {data:c}=await sb.from('bd_shop_categories').select('*').eq('id',id).single();let {data:a}=await sb.from('bd_shop_accounts').select('*').eq('category_id',id).order('created_at',{ascending:false});openModal(`<div class="modal-head"><h2>📦 ${esc(c.name)}</h2><button class="close" onclick="closeModal()">×</button></div><p>${money(c.price)} · ${esc(c.note||'')}</p><button class="primary" style="padding:11px 14px;border-radius:12px" onclick="addAccount('${id}')">＋ Thêm acc</button><div style="margin-top:15px">${(a||[]).map(x=>`<div class="admin-item"><b>${esc(x.username)}</b><br><span class="muted">Mật khẩu: ${esc(x.password)}</span><br><span class="status ${x.sold?'danger':'success'}">${x.sold?'Đã xé':'Còn hàng'}</span>${!x.sold?` <button onclick="deleteAccount('${x.id}','${id}')">Xóa</button>`:''}</div>`).join('')||"<p class='muted'>Chưa có acc.</p>"}</div>`)}
-function addAccount(id){openModal(`<div class="modal-head"><h2>＋ Thêm acc</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Tài khoản Roblox</label><input id="au"></div><div class="field"><label>Mật khẩu</label><input id="ap"></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="saveAccount('${id}')">Thêm acc</button>`)}
+async function manageCategory(id){
+ let {data:c,error:ce}=await sb.from('bd_shop_categories').select('*').eq('id',id).single();
+ if(ce)return toast(ce.message,'danger');
+ let {data:a,error:ae}=await sb.from('bd_shop_accounts').select('*').eq('category_id',id).order('created_at',{ascending:false});
+ if(ae)return toast(ae.message,'danger');
+ openModal(`<div class="modal-head"><h2>📦 ${esc(c.name)}</h2><button class="close" onclick="closeModal()">×</button></div><p>${money(c.price)} · ${esc(c.note||'')}</p><button class="primary" style="padding:11px 14px;border-radius:12px" onclick="addAccount('${id}')">＋ Thêm tài khoản</button><div style="margin-top:15px">${(a||[]).map(x=>`<div class="admin-item"><div class="cred-row"><b>Tài khoản:</b><div class="credential account-name-value">${esc(x.username||'')}</div><div class="cred-actions"><button class="cred-btn" type="button" data-copy-value="${esc(x.username||'')}" onclick="copyCredential(this.dataset.copyValue)" aria-label="Sao chép tài khoản" title="Sao chép tài khoản">${copyIconMarkup()}</button></div></div><div class="cred-row"><b>Mật khẩu:</b><div class="credential password-text is-hidden" data-password="${esc(x.password||'')}">••••••••</div><div class="cred-actions"><button class="cred-btn" type="button" onclick="togglePassword(this)" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">${eyeIconMarkup(false)}</button><button class="cred-btn" type="button" onclick="copyCredential(this.closest('.cred-row').querySelector('.password-text').dataset.password)" aria-label="Sao chép mật khẩu" title="Sao chép mật khẩu">${copyIconMarkup()}</button></div></div><span class="status ${x.sold?'danger':'success'}">${x.sold?'Đã bán':'Còn hàng'}</span>${!x.sold?` <button onclick="deleteAccount('${x.id}','${id}')">Xóa</button>`:''}</div>`).join('')||"<p class='muted'>Chưa có acc.</p>"}</div>`)
+}
+function addAccount(id){openModal(`<div class="modal-head"><h2>＋ Thêm tài khoản</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>Tài khoản Roblox</label><input id="au"></div><div class="field"><label>Mật khẩu</label><input id="ap"></div><button class="primary" style="width:100%;padding:13px;border-radius:12px" onclick="saveAccount('${id}')">Thêm tài khoản</button>`)}
 async function saveAccount(id){let username=document.querySelector('#au').value.trim(),password=document.querySelector('#ap').value;if(!username||!password)return toast('Nhập đủ tài khoản và mật khẩu','danger');let {error}=await sb.from('bd_shop_accounts').insert({category_id:id,username,password});if(error)return toast(error.message,'danger');toast('Đã thêm acc','success');manageCategory(id)}
 async function deleteAccount(accountId,catId){if(!confirm('Xóa acc này?'))return;let {error}=await sb.from('bd_shop_accounts').delete().eq('id',accountId).eq('sold',false);if(error)return toast(error.message,'danger');toast('Đã xóa','success');manageCategory(catId)}
 async function processTopup(id,approve){let {error}=await sb.rpc('bd_shop_admin_process_topup',{p_topup_id:id,p_approve:approve,p_note:approve?'Đã duyệt':'Admin từ chối'});if(error)return toast(error.message,'danger');toast(approve?'Đã cộng tiền':'Đã từ chối','success');openAdmin()}
@@ -384,6 +752,8 @@ async function refreshWallet(){
  sb.auth.onAuthStateChange(()=>setTimeout(refreshUser,0));
  await refreshUser();
  try{await refreshWallet()}catch(e){}
+ const requestedAuth=new URLSearchParams(location.search).get("auth");
+ if((requestedAuth==="login"||requestedAuth==="register")&&!currentUser){openAuth(requestedAuth);history.replaceState(null,"",location.pathname)}
 })();
 </script><div id="codeGateWidget" class="hidden" style="position:fixed;right:14px;top:45%;z-index:75"><button aria-label="Mã vượt link" onclick="openCodeGate()" style="width:54px;height:54px;border-radius:50%;background:#1688f8;color:white;border:3px solid #fff;box-shadow:0 5px 18px #0003;font-size:29px;font-weight:900">B</button></div>
 <div id="codeGateModal" class="modal"><div class="modal-box" style="text-align:center"><div class="modal-head"><h2>🔵 Mã vượt link</h2><button class="close" onclick="closeCodeGate()">×</button></div><p id="codeGateStatus" class="muted">Vui lòng chờ 60 giây để nhận mã.</p><div id="codeGateSpinner" class="gate-spinner" aria-label="Đang tải"></div><div id="codeGateCountdown" style="font-size:38px;font-weight:900;color:#1688f8;margin:8px 0 18px">60s</div><div id="codeGateResult" class="hidden"><div class="credential" id="codeGateValue" style="font-size:22px;font-weight:900;color:#1688f8"></div><button class="primary" style="padding:11px 18px;border-radius:12px" onclick="copyCodeGate()">📋 Sao chép mã</button></div></div></div>
