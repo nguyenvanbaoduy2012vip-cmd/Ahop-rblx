@@ -419,15 +419,10 @@ async function buyRandomAccount(categoryId,button=null){
  showAccountDiscountQuestion();
 }
 function showAccountDiscountQuestion(){
- const state=window.__bdAccountPurchase;
- if(!state?.category)return;
- openModal(`<div class="modal-head"><h2>🏷️ Mã giảm giá</h2><button class="close" onclick="cancelAccountPurchase()">×</button></div><p>Bạn có muốn nhập mã giảm giá cho tài khoản <b>${esc(state.category.name)}</b> không?</p><p class="muted">Mã giảm giá không bắt buộc. Bạn có thể bỏ qua để tiếp tục mua.</p><div class="actions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="primary" onclick="showAccountDiscountInput()">Có, nhập mã</button><button onclick="skipAccountDiscount()">Không, tiếp tục</button></div>`);
+ showAccountPurchaseConfirmation();
 }
 function showAccountDiscountInput(errorMessage="",currentCode=""){
- const state=window.__bdAccountPurchase;
- if(!state?.category)return;
- openModal(`<div class="modal-head"><h2>🏷️ Nhập mã giảm giá</h2><button class="close" onclick="cancelAccountPurchase()">×</button></div><p>Danh mục: <b>${esc(state.category.name)}</b></p>${errorMessage?`<div class="notice" style="color:#a90000;background:#fff0f0">${esc(errorMessage)}</div>`:""}<div class="field"><label for="accountPromoCode">Mã giảm giá</label><input id="accountPromoCode" maxlength="64" autocomplete="off" placeholder="Nhập mã giảm giá" value="${esc(currentCode)}"></div><p class="small muted">Mã sẽ được kiểm tra trước khi xác nhận mua.</p><div class="actions"><button class="primary" style="flex:1" onclick="applyAccountDiscount()">Áp dụng mã</button><button onclick="skipAccountDiscount()">Bỏ qua</button></div>`);
- document.querySelector("#accountPromoCode")?.focus();
+ showAccountPurchaseConfirmation(errorMessage,currentCode);
 }
 function skipAccountDiscount(){
  const state=window.__bdAccountPurchase;
@@ -435,12 +430,18 @@ function skipAccountDiscount(){
  state.promoCode="";state.promo=null;
  showAccountPurchaseConfirmation();
 }
+function removeAccountDiscount(){
+ const state=window.__bdAccountPurchase;
+ if(!state?.category||state.processing)return;
+ state.promoCode="";state.promo=null;
+ showAccountPurchaseConfirmation();
+}
 async function applyAccountDiscount(){
  const state=window.__bdAccountPurchase;
  if(!state?.category||state.processing)return;
  const code=(document.querySelector("#accountPromoCode")?.value||"").trim().toUpperCase();
- if(!code)return showAccountDiscountInput("Vui lòng nhập mã giảm giá hoặc chọn Bỏ qua.","");
- const applyButton=[...document.querySelectorAll("#modalBox button")].find(b=>b.textContent.includes("Áp dụng mã"));
+ if(!code)return showAccountPurchaseConfirmation("Vui lòng nhập mã giảm giá.","");
+ const applyButton=[...document.querySelectorAll("#modalBox button")].find(b=>b.textContent.includes("Áp dụng"));
  if(applyButton){applyButton.disabled=true;applyButton.textContent="Đang kiểm tra...";}
  try{
   const {data,error}=await sb.rpc("bd_shop_validate_discount",{p_code:code,p_category_id:state.category.id});
@@ -448,13 +449,13 @@ async function applyAccountDiscount(){
   const promo=Array.isArray(data)?data[0]:data;
   if(!promo)throw new Error("Mã giảm giá không hợp lệ hoặc đã hết lượt sử dụng.");
   state.promoCode=code;state.promo=promo;
-  showAccountPurchaseConfirmation();
+  showAccountPurchaseConfirmation("",code);
  }catch(error){
   const message=String(error?.message||error||"");
-  showAccountDiscountInput(message.toUpperCase().includes("INVALID")||message.toUpperCase().includes("PROMO")||message.toUpperCase().includes("DISCOUNT")?"Mã giảm giá không hợp lệ hoặc đã hết lượt sử dụng.":message||"Không thể kiểm tra mã giảm giá. Vui lòng thử lại.",code);
+  showAccountPurchaseConfirmation(message.toUpperCase().includes("INVALID")||message.toUpperCase().includes("PROMO")||message.toUpperCase().includes("DISCOUNT")?"Mã giảm giá không hợp lệ hoặc đã hết lượt sử dụng.":message||"Không thể kiểm tra mã giảm giá. Vui lòng thử lại.",code);
  }
 }
-function showAccountPurchaseConfirmation(){
+function showAccountPurchaseConfirmation(errorMessage="",currentCode=null){
  const state=window.__bdAccountPurchase;
  if(!state?.category)return;
  const category=state.category;
@@ -463,8 +464,10 @@ function showAccountPurchaseConfirmation(){
  const discount=Math.min(base,Math.max(0,Number(state.promo?.discount_amount)||0));
  const total=Math.max(0,base-discount);
  const baseLine=base<original?`<span class="discount-old">${money(original)}</span> `:"";
- const promoLine=state.promo?`<p><b>Mã giảm giá:</b> ${esc(state.promoCode)} · Giảm <span class="success">${money(discount)}</span></p>`:`<p><b>Mã giảm giá:</b> Không sử dụng</p>`;
- openModal(`<div class="modal-head"><h2>🛒 Xác nhận mua</h2><button class="close" onclick="cancelAccountPurchase()">×</button></div><p><b>Tên tài khoản:</b> ${esc(category.name)}</p><p><b>Giá:</b> ${baseLine}<span class="discount-new">${money(base)}</span></p>${promoLine}<p><b>Thanh toán:</b> <span class="discount-new">${money(total)}</span></p><p class="muted">Bạn có chắc chắn mua không? Số dư chỉ bị trừ khi giao dịch thành công.</p><div class="actions" style="display:grid;grid-template-columns:1fr 1fr"><button onclick="cancelAccountPurchase()">Hủy</button><button class="primary" onclick="executeAccountPurchase()">Xác nhận</button></div>`);
+ const codeValue=currentCode===null?(state.promoCode||""):currentCode;
+ const promoLine=state.promo?`<div class="notice" style="color:#18733b;background:#eaf8ee;margin:10px 0">✓ Đã áp dụng mã <b>${esc(state.promoCode)}</b> · Giảm ${money(discount)} <button type="button" onclick="removeAccountDiscount()" style="margin-left:8px;padding:4px 8px">Gỡ mã</button></div>`:`<p class="small muted" style="margin:5px 0 0">Mã giảm giá không bắt buộc.</p>`;
+ const errorLine=errorMessage?`<div class="notice" style="color:#a90000;background:#fff0f0;margin:9px 0">${esc(errorMessage)}</div>`:"";
+ openModal(`<div class="modal-head"><h2>🛒 Xác nhận mua</h2><button class="close" onclick="cancelAccountPurchase()">×</button></div><p><b>Tên tài khoản:</b> ${esc(category.name)}</p><div class="admin-item"><div class="row"><span>Giá bán</span><b>${baseLine}<span class="discount-new">${money(base)}</span></b></div><div class="field" style="margin:12px 0 5px"><label for="accountPromoCode">🏷️ Mã giảm giá</label><div style="display:flex;gap:8px;align-items:center"><input id="accountPromoCode" maxlength="64" autocomplete="off" placeholder="Nhập mã giảm giá (nếu có)" value="${esc(codeValue)}" style="margin-top:6px;min-width:0;flex:1"><button type="button" class="primary" onclick="applyAccountDiscount()" style="white-space:nowrap;margin-top:6px">Áp dụng</button></div>${errorLine}${promoLine}</div><div class="row" style="margin-top:12px"><span>Giảm giá</span><b class="success">-${money(discount)}</b></div><div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid #eee"><b>Thanh toán</b><span class="discount-new">${money(total)}</span></div></div><p class="muted small">Kiểm tra thông tin và mã giảm giá trước khi xác nhận. Số dư chỉ bị trừ khi giao dịch thành công.</p><div class="actions" style="display:grid;grid-template-columns:1fr 1fr"><button onclick="cancelAccountPurchase()">Hủy</button><button class="primary" onclick="executeAccountPurchase()">Xác nhận mua</button></div>`);
 }
 function cancelAccountPurchase(){
  const state=window.__bdAccountPurchase;
